@@ -1,6 +1,6 @@
 """
 OjaPulse — Nigeria's Festive Food Price Forecaster
-Interactive Streamlit web prototype for the 3MTT DeepTech_Ready "Festivity With Data (Data Santa)" ML Track.
+Consumer-ready interactive web app built on real WFP Nigeria market price data.
 """
 
 from __future__ import annotations
@@ -15,25 +15,27 @@ import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(
-    page_title="OjaPulse — Festive Food Price Forecaster",
+    page_title="OjaPulse — Nigerian Food Price Forecasts",
     page_icon="🧺",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 ROOT_DIR = Path(__file__).resolve().parent
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 
-# Theme palette (Nigerian emerald, warm festive gold, neutral slate)
+# Brand palette — clean market emerald, warm gold, soft ivory, crisp ink
 EMERALD = "#0B6E4F"
-PINE = "#0F3D2E"
-MINT = "#2D9B74"
-GOLD = "#C99700"
-AMBER = "#D97706"
+EMERALD_SOFT = "#E8F4EF"
+PINE = "#102A20"
+GOLD = "#C89600"
+GOLD_SOFT = "#FFF8E1"
 CRIMSON = "#B42318"
-SLATE = "#475467"
-BG_CARD = "#FFFFFF"
-BORDER = "#DCE6E0"
+CRIMSON_SOFT = "#FEF3F2"
+AMBER = "#B54708"
+SLATE = "#52605A"
+BORDER = "#E1E8E4"
+CARD_BG = "#FFFFFF"
 
 MONTH_NAMES = {
     1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "May", 6: "Jun",
@@ -43,135 +45,249 @@ MONTH_NAMES = {
 st.markdown(
     f"""
     <style>
+        /* Clean responsive shell */
         .main .block-container {{
-            padding-top: 1.4rem;
+            padding-top: 1.25rem;
             padding-bottom: 2.5rem;
-            max-width: 1240px;
+            max-width: 1180px;
         }}
-        .hero-box {{
-            background: linear-gradient(125deg, {PINE} 0%, {EMERALD} 68%, #158A63 100%);
+        header[data-testid="stHeader"] {{
+            background: rgba(250, 249, 245, 0.85);
+            backdrop-filter: blur(8px);
+        }}
+
+        /* Top navigation brand bar */
+        .brand-bar {{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }}
+        .brand-left {{
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }}
+        .brand-mark {{
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, {PINE}, {EMERALD});
             color: #FFFFFF;
-            padding: 1.6rem 2rem;
-            border-radius: 16px;
-            margin-bottom: 1.25rem;
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 8px 24px rgba(15,61,46,0.14);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(11,110,79,0.22);
         }}
-        .hero-kicker {{
+        .brand-name {{
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: {PINE};
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }}
+        .brand-tag {{
             font-size: 0.78rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: #FDE68A;
-            font-weight: 700;
-            margin-bottom: 0.35rem;
+            color: {SLATE};
+            font-weight: 500;
+        }}
+        .fresh-pill {{
+            background: {EMERALD_SOFT};
+            color: {EMERALD};
+            border: 1px solid #C6E3D7;
+            border-radius: 999px;
+            padding: 0.28rem 0.78rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }}
+
+        /* Hero card */
+        .hero-box {{
+            background: linear-gradient(125deg, {PINE} 0%, {EMERALD} 72%, #13845F 100%);
+            color: #FFFFFF;
+            padding: 1.85rem 2.1rem;
+            border-radius: 18px;
+            margin-bottom: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(16,42,32,0.14);
+        }}
+        .hero-box::after {{
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253,230,138,0.18) 0%, rgba(253,230,138,0) 70%);
+            pointer-events: none;
         }}
         .hero-title {{
-            font-size: 2.05rem;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
             font-weight: 800;
+            letter-spacing: -0.025em;
             margin: 0;
-            line-height: 1.15;
+            line-height: 1.16;
             color: #FFFFFF;
         }}
         .hero-sub {{
             font-size: 0.98rem;
-            color: #E6F4EE;
-            margin-top: 0.5rem;
-            margin-bottom: 0.9rem;
-            max-width: 820px;
+            color: #E2F2EB;
+            margin-top: 0.55rem;
+            margin-bottom: 1.05rem;
+            max-width: 720px;
+            line-height: 1.5;
         }}
-        .pill-row {{
+        .hero-stats {{
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.65rem;
         }}
-        .pill {{
-            background: rgba(255,255,255,0.14);
-            border: 1px solid rgba(255,255,255,0.22);
-            color: #FFFFFF;
-            padding: 0.25rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 600;
+        .hero-stat {{
+            background: rgba(255,255,255,0.11);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.82rem;
+            color: #F4FAF7;
+            font-weight: 500;
         }}
+        .hero-stat b {{
+            color: #FDE68A;
+            font-weight: 700;
+        }}
+
+        /* Metric cards */
         .kpi-card {{
-            background: {BG_CARD};
+            background: {CARD_BG};
             border: 1px solid {BORDER};
-            border-radius: 12px;
-            padding: 0.95rem 1.1rem;
-            box-shadow: 0 2px 6px rgba(16,24,40,0.03);
+            border-top: 3px solid {EMERALD};
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 2px 10px rgba(16,42,32,0.035);
             height: 100%;
         }}
+        .kpi-card.gold {{
+            border-top-color: {GOLD};
+        }}
+        .kpi-card.alert {{
+            border-top-color: {CRIMSON};
+        }}
         .kpi-label {{
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             color: {SLATE};
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 0.3rem;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.35rem;
         }}
         .kpi-value {{
-            font-size: 1.55rem;
+            font-size: 1.52rem;
             font-weight: 800;
             color: {PINE};
-            line-height: 1.2;
+            letter-spacing: -0.02em;
+            line-height: 1.22;
         }}
         .kpi-delta {{
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-top: 0.25rem;
+            margin-top: 0.3rem;
+        }}
+
+        /* Status pills */
+        .badge-buy, .badge-normal, .badge-wait {{
+            display: inline-block;
+            border-radius: 999px;
+            padding: 0.22rem 0.68rem;
+            font-size: 0.84rem;
+            font-weight: 700;
         }}
         .badge-buy {{
-            display: inline-block;
-            background: #FEF3F2;
+            background: {CRIMSON_SOFT};
             color: {CRIMSON};
             border: 1px solid #FECDCA;
-            padding: 0.18rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
         }}
         .badge-normal {{
-            display: inline-block;
-            background: #FFFAEB;
-            color: #B54708;
-            border: 1px solid #FEDF89;
-            padding: 0.18rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
+            background: {GOLD_SOFT};
+            color: {AMBER};
+            border: 1px solid #FBE39E;
         }}
         .badge-wait {{
-            display: inline-block;
             background: #ECFDF3;
             color: #027A48;
             border: 1px solid #ABEFC6;
-            padding: 0.18rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
         }}
-        .section-note {{
-            background: #EFF4F0;
+
+        /* Callout takeaway box */
+        .takeaway-box {{
+            background: {CARD_BG};
+            border: 1px solid {BORDER};
+            border-left: 4px solid {GOLD};
+            border-radius: 10px;
+            padding: 0.9rem 1.15rem;
+            font-size: 0.91rem;
+            color: {PINE};
+            line-height: 1.5;
+            margin: 0.65rem 0 1.1rem 0;
+            box-shadow: 0 2px 6px rgba(16,42,32,0.025);
+        }}
+        .info-strip {{
+            background: {EMERALD_SOFT};
             border-left: 4px solid {EMERALD};
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-size: 0.88rem;
-            color: #1F352A;
-            margin: 0.6rem 0 1rem 0;
+            border-radius: 8px;
+            padding: 0.72rem 1rem;
+            font-size: 0.87rem;
+            color: {PINE};
+            margin: 0.4rem 0 1rem 0;
         }}
+
+        /* Segmented pill tabs */
         .stTabs [data-baseweb="tab-list"] {{
-            gap: 0.4rem;
+            background: #EDF2EF;
+            padding: 0.3rem;
+            border-radius: 12px;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid {BORDER};
         }}
         .stTabs [data-baseweb="tab"] {{
-            background: #EFF4F0;
-            border-radius: 8px 8px 0 0;
-            padding: 0.55rem 1rem;
+            background: transparent;
+            border-radius: 9px;
+            padding: 0.5rem 1.05rem;
             font-weight: 600;
-            color: {PINE};
+            font-size: 0.9rem;
+            color: {SLATE};
+            border: none;
         }}
         .stTabs [aria-selected="true"] {{
-            background: {EMERALD} !important;
-            color: #FFFFFF !important;
+            background: #FFFFFF !important;
+            color: {PINE} !important;
+            box-shadow: 0 2px 6px rgba(16,42,32,0.08);
+        }}
+        .stTabs [data-baseweb="tab-highlight"] {{
+            display: none;
+        }}
+
+        /* Footer */
+        .app-footer {{
+            margin-top: 2.2rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid {BORDER};
+            color: {SLATE};
+            font-size: 0.81rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }}
+        .app-footer a {{
+            color: {EMERALD};
+            font-weight: 600;
+            text-decoration: none;
         }}
     </style>
     """,
@@ -184,31 +300,19 @@ def load_artifacts() -> dict:
     with open(ARTIFACTS_DIR / "metrics_summary.json", "r", encoding="utf-8") as f:
         summary = json.load(f)
 
-    monthly = pd.read_csv(ARTIFACTS_DIR / "monthly_history.csv", parse_dates=["date"])
-    fuel = pd.read_csv(ARTIFACTS_DIR / "fuel_history.csv", parse_dates=["date"])
-    forecasts = pd.read_csv(ARTIFACTS_DIR / "forecasts_dec2026_feb2027.csv", parse_dates=["date"])
-    season_comm = pd.read_csv(ARTIFACTS_DIR / "seasonality_commodity_month.csv")
-    dec_state = pd.read_csv(ARTIFACTS_DIR / "december_spikes_by_state.csv")
-    feat_imp = pd.read_csv(ARTIFACTS_DIR / "feature_importance.csv")
-    slice_comm = pd.read_csv(ARTIFACTS_DIR / "slice_error_commodity.csv")
-    slice_state = pd.read_csv(ARTIFACTS_DIR / "slice_error_state.csv")
-    slice_month = pd.read_csv(ARTIFACTS_DIR / "slice_error_month.csv")
-    test_preds = pd.read_csv(ARTIFACTS_DIR / "test_predictions_2026.csv", parse_dates=["date"])
-    latest_mkt = pd.read_csv(ARTIFACTS_DIR / "latest_market_snapshot.csv")
-
     return {
         "summary": summary,
-        "monthly": monthly,
-        "fuel": fuel,
-        "forecasts": forecasts,
-        "season_comm": season_comm,
-        "dec_state": dec_state,
-        "feat_imp": feat_imp,
-        "slice_comm": slice_comm,
-        "slice_state": slice_state,
-        "slice_month": slice_month,
-        "test_preds": test_preds,
-        "latest_mkt": latest_mkt,
+        "monthly": pd.read_csv(ARTIFACTS_DIR / "monthly_history.csv", parse_dates=["date"]),
+        "fuel": pd.read_csv(ARTIFACTS_DIR / "fuel_history.csv", parse_dates=["date"]),
+        "forecasts": pd.read_csv(ARTIFACTS_DIR / "forecasts_dec2026_feb2027.csv", parse_dates=["date"]),
+        "season_comm": pd.read_csv(ARTIFACTS_DIR / "seasonality_commodity_month.csv"),
+        "dec_state": pd.read_csv(ARTIFACTS_DIR / "december_spikes_by_state.csv"),
+        "feat_imp": pd.read_csv(ARTIFACTS_DIR / "feature_importance.csv"),
+        "slice_comm": pd.read_csv(ARTIFACTS_DIR / "slice_error_commodity.csv"),
+        "slice_state": pd.read_csv(ARTIFACTS_DIR / "slice_error_state.csv"),
+        "slice_month": pd.read_csv(ARTIFACTS_DIR / "slice_error_month.csv"),
+        "test_preds": pd.read_csv(ARTIFACTS_DIR / "test_predictions_2026.csv", parse_dates=["date"]),
+        "latest_mkt": pd.read_csv(ARTIFACTS_DIR / "latest_market_snapshot.csv"),
     }
 
 
@@ -216,9 +320,10 @@ def naira(val: float) -> str:
     return f"₦{val:,.0f}"
 
 
-def kpi_card(label: str, value: str, delta_html: str = "") -> str:
+def kpi_card(label: str, value: str, delta_html: str = "", variant: str = "") -> str:
+    cls = f"kpi-card {variant}".strip()
     return f"""
-    <div class="kpi-card">
+    <div class="{cls}">
         <div class="kpi-label">{label}</div>
         <div class="kpi-value">{value}</div>
         <div class="kpi-delta">{delta_html}</div>
@@ -228,30 +333,31 @@ def kpi_card(label: str, value: str, delta_html: str = "") -> str:
 
 def classify_action(pct_change: float) -> tuple[str, str]:
     if pct_change >= 3.0:
-        return "Buy Early — Spike Risk", "badge-buy"
+        return "Buy Early", "badge-buy"
     if pct_change <= -2.0:
-        return "Flexible — Price Easing", "badge-wait"
-    return "Normal Festive Shift", "badge-normal"
+        return "Wait / Flexible", "badge-wait"
+    return "Normal Shift", "badge-normal"
 
 
 def style_plotly(fig: go.Figure, height: int = 410) -> go.Figure:
     fig.update_layout(
         height=height,
         template="plotly_white",
-        font=dict(family="Inter, sans-serif", color="#1B2A22"),
-        margin=dict(l=18, r=18, t=44, b=18),
-        paper_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, -apple-system, sans-serif", color=PINE, size=12.5),
+        title_font=dict(size=14.5, color=PINE),
+        margin=dict(l=16, r=16, t=48, b=16),
+        paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
         hovermode="x unified",
+        hoverlabel=dict(bgcolor="#FFFFFF", bordercolor=BORDER, font_color=PINE),
     )
-    fig.update_xaxes(showgrid=False, linecolor="#DCE6E0")
-    fig.update_yaxes(gridcolor="#EEF3EF", linecolor="#DCE6E0")
+    fig.update_xaxes(showgrid=False, linecolor=BORDER)
+    fig.update_yaxes(gridcolor="#F1F5F3", linecolor=BORDER, zerolinecolor=BORDER)
     return fig
 
 
-# Check artifacts exist
 if not (ARTIFACTS_DIR / "metrics_summary.json").exists():
-    st.error("Trained artifacts not found. Run `python src/train_pipeline.py` first.")
+    st.error("Forecast artifacts not found. Run `python src/train_pipeline.py` to generate them.")
     st.stop()
 
 data = load_artifacts()
@@ -274,83 +380,91 @@ champ_entry = next(r for r in summary["model_comparison"] if r["model"] == champ
 cal_info = summary["interval_calibration"]
 f_sum = summary["forecast_summary"]
 
-# Sidebar
+# Optional minimal sidebar for quick reference
 with st.sidebar:
-    st.markdown(f"### 🧺 **OjaPulse**")
-    st.caption("Nigeria's Festive Food Price Forecaster")
+    st.markdown("### 🧺 **OjaPulse**")
+    st.caption("Market price forecasts & seasonal insights for Nigerian households, caterers, and vendors.")
     st.divider()
-    st.markdown("**Data Coverage Notice**")
-    st.info(
-        f"**Live Dec 2026 forecasts** cover the **{len(audit['states_2026'])} states** actively monitored by WFP in late 2026 "
-        f"(**{', '.join(audit['states_2026'])}**, **{f_sum['active_dec_2026_series']} state-staple series** across "
-        f"{audit['markets_2026_nov']} markets updated Nov 2026).\n\n"
-        f"**Historical Seasonality Lab** covers all **{len(audit['states_all_retail'])} Nigerian states** (2014–2026)."
-    )
-    st.markdown("**Model Snapshot**")
+    st.markdown("**Data Coverage**")
     st.markdown(
-        f"- **Champion:** `{champ_name}`\n"
-        f"- **2026 Test MAPE:** `{champ_entry['test']['mape_pct']:.2f}%`\n"
-        f"- **Median Error (MdAPE):** `{champ_entry['test']['mdape_pct']:.2f}%`\n"
-        f"- **80% Band Coverage:** `{cal_info['test_calibrated_coverage_pct']:.1f}%`"
+        f"- **Live forecasts (Dec 2026–Feb 2027):** {len(audit['states_2026'])} states ({', '.join(audit['states_2026'])}) · {audit['markets_2026_nov']} active markets\n"
+        f"- **Historical seasonality (2014–2026):** {len(audit['states_all_retail'])} Nigerian states\n"
+        f"- **Latest market update:** {f_sum['latest_observed_date']}\n"
+        f"- **Source:** [WFP Nigeria Food Prices (HDX)]({summary['data_url']})"
     )
     st.divider()
-    st.markdown("**Challenge & Source**")
+    st.markdown("**Forecast Accuracy**")
+    st.markdown(
+        f"- **Model:** `{champ_name}`\n"
+        f"- **Median error (2026):** `{champ_entry['test']['mdape_pct']:.1f}%`\n"
+        f"- **Mean error (MAPE):** `{champ_entry['test']['mape_pct']:.1f}%`\n"
+        f"- **80% range hit rate:** `{cal_info['test_calibrated_coverage_pct']:.1f}%`"
+    )
+    st.divider()
     st.caption(
-        "Built for **3MTT DeepTech_Ready — Festivity With Data (Data Santa)** · ML & Predictive Analytics Track.\n\n"
-        f"Data: [WFP Nigeria Food Prices (HDX)]({summary['data_url']})\n\n"
-        "*Disclaimer: Forecasts are probabilistic ML estimates based on historical WFP market data, not official market quotes or financial advice.*"
+        "Estimates are probabilistic forecasts derived from historical WFP retail data, "
+        "not official market quotes or financial advice."
     )
 
-# Hero Header
+# Clean Brand Bar
+st.markdown(
+    f"""
+    <div class="brand-bar">
+        <div class="brand-left">
+            <span class="brand-mark">🧺</span>
+            <div>
+                <div class="brand-name">OjaPulse</div>
+                <div class="brand-tag">Smart food-price foresight for Nigerian markets</div>
+            </div>
+        </div>
+        <span class="fresh-pill">Updated {f_sum['latest_observed_date']} · {audit['raw_rows']:,} real records</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Clean Product Hero
 st.markdown(
     f"""
     <div class="hero-box">
-        <div class="hero-kicker">3MTT DeepTech_Ready · Festivity With Data (Data Santa)</div>
-        <h1 class="hero-title">OjaPulse — Nigeria's Festive Food Price Forecaster</h1>
+        <h1 class="hero-title">Know Which Food Prices May Spike Before You Shop</h1>
         <p class="hero-sub">
-            Turning <b>{audit['raw_rows']:,}</b> real World Food Programme market records ({audit['date_min'][:4]}–Nov 2026)
-            into actionable <b>December 2026–February 2027</b> retail food price forecasts, uncertainty bands, and festive basket budgets.
+            Track real retail staple prices across Nigeria, spot festive-season price jumps early,
+            and budget your household basket with calibrated <b>December 2026 – February 2027</b> forecast ranges.
         </p>
-        <div class="pill-row">
-            <span class="pill">Champion: {champ_name}</span>
-            <span class="pill">Test MAPE: {champ_entry['test']['mape_pct']:.2f}%</span>
-            <span class="pill">Conformal 80% Intervals ({cal_info['test_calibrated_coverage_pct']:.1f}% hit rate)</span>
-            <span class="pill">Petrol Macro Lag Feature</span>
-            <span class="pill">Latest Data: {f_sum['latest_observed_date']}</span>
+        <div class="hero-stats">
+            <div class="hero-stat"><b>{f_sum['active_dec_2026_series']}</b> live state-staple forecasts ({', '.join(audit['states_2026'])})</div>
+            <div class="hero-stat"><b>{f_sum['dec_2026_buy_early_count']}</b> staples flagged <b>Buy Early</b> (≥ +3%)</div>
+            <div class="hero-stat"><b>{f_sum['dec_2026_median_shift_pct']:+.1f}%</b> median Dec shift</div>
+            <div class="hero-stat"><b>{len(audit['states_all_retail'])}</b> states in historical seasonality</div>
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# Tabs
+# Mobile-friendly concise tabs
 tab_forecast, tab_basket, tab_seasonal, tab_ml = st.tabs(
-    [
-        "Festive Forecast (Dec 2026)",
-        "Festive Basket Budgeter",
-        "Seasonal Spike Lab",
-        "Model Lab & Transparency",
-    ]
+    ["Forecast", "Basket Budget", "Seasonality", "Model Lab"]
 )
 
 # ==============================================================================
-# TAB 1: FESTIVE FORECAST (DEC 2026 - FEB 2027)
+# TAB 1: FORECAST
 # ==============================================================================
 with tab_forecast:
     dec_all = forecasts[forecasts["date"] == forecasts["date"].min()].copy()
     active_states = sorted(dec_all["admin1"].unique().tolist())
 
-    c1, c2, c3 = st.columns([1.2, 2.0, 1.1])
+    c1, c2, c3 = st.columns([1.15, 2.0, 1.05])
     with c1:
-        sel_state = st.selectbox("Select State (Active Nov 2026)", active_states, index=0)
+        sel_state = st.selectbox("State (live Nov 2026 feed)", active_states, index=0)
     avail_comms = sorted(dec_all[dec_all["admin1"] == sel_state]["commodity"].unique().tolist())
     default_idx = avail_comms.index("Rice (local)") if "Rice (local)" in avail_comms else 0
     with c2:
-        sel_comm = st.selectbox("Select Staple Commodity", avail_comms, index=default_idx)
+        sel_comm = st.selectbox("Staple item", avail_comms, index=default_idx)
     with c3:
-        lookback = st.radio("History Window", ["2Y", "4Y", "All"], horizontal=True, index=0)
+        lookback = st.radio("Window", ["2Y", "4Y", "All"], horizontal=True, index=0)
 
-    # Filter series
     hist_s = monthly[(monthly["admin1"] == sel_state) & (monthly["commodity"] == sel_comm)].sort_values("date").copy()
     fcst_s = forecasts[(forecasts["admin1"] == sel_state) & (forecasts["commodity"] == sel_comm)].sort_values("date").copy()
     dec_row = fcst_s.iloc[0]
@@ -361,15 +475,15 @@ with tab_forecast:
     dec_p90 = float(dec_row["p90_price"])
     dec_pct = float(dec_row["change_vs_nov_pct"])
     action_txt, action_cls = classify_action(dec_pct)
+    card_var = "alert" if dec_pct >= 3.0 else ("gold" if dec_pct > -2.0 else "")
 
-    # KPI Row
     k1, k2, k3, k4 = st.columns(4)
     with k1:
         st.markdown(
             kpi_card(
-                f"Latest Price · Nov 2026",
+                "Nov 2026 Price",
                 naira(nov_price),
-                f"<span style='color:{SLATE};'>Per {unit_lbl} · median across markets</span>",
+                f"<span style='color:{SLATE};'>Per {unit_lbl} · state median</span>",
             ),
             unsafe_allow_html=True,
         )
@@ -377,42 +491,61 @@ with tab_forecast:
         d_color = CRIMSON if dec_pct >= 2.0 else (EMERALD if dec_pct <= -2.0 else AMBER)
         st.markdown(
             kpi_card(
-                "Dec 2026 Forecast (P50)",
+                "Dec 2026 Forecast",
                 naira(dec_pred),
-                f"<span style='color:{d_color};'>{dec_pct:+.1f}% vs Nov 2026</span>",
+                f"<span style='color:{d_color};'>{dec_pct:+.1f}% vs last month</span>",
+                variant=card_var,
             ),
             unsafe_allow_html=True,
         )
     with k3:
         st.markdown(
             kpi_card(
-                "80% Conformal Range",
+                "Likely Price Range",
                 f"{naira(dec_p10)} – {naira(dec_p90)}",
-                f"<span style='color:{SLATE};'>P10 optimistic to P90 cautious</span>",
+                f"<span style='color:{SLATE};'>80% calibrated interval</span>",
+                variant="gold",
             ),
             unsafe_allow_html=True,
         )
     with k4:
         st.markdown(
             kpi_card(
-                "Festive Buying Signal",
-                f"<span class='{action_cls}' style='font-size:0.95rem;'>{action_txt}</span>",
-                f"<span style='color:{SLATE};'>Category: {dec_row['category']}</span>",
+                "Buying Guidance",
+                f"<span class='{action_cls}'>{action_txt}</span>",
+                f"<span style='color:{SLATE};'>{dec_row['category']}</span>",
+                variant=card_var,
             ),
             unsafe_allow_html=True,
         )
 
-    # Filter lookback for chart
+    # Shareable plain-English insight strip
+    if dec_pct >= 3.0:
+        msg = (
+            f"Prices for <b>{sel_comm} ({unit_lbl})</b> in <b>{sel_state}</b> are projected to rise from "
+            f"<b>{naira(nov_price)}</b> to about <b>{naira(dec_pred)} ({dec_pct:+.1f}%)</b> in December 2026 "
+            f"(upper estimate <b>{naira(dec_p90)}</b>). Stocking up early could save ~<b>{naira(dec_pred - nov_price)}</b> per unit."
+        )
+    elif dec_pct <= -2.0:
+        msg = (
+            f"<b>{sel_comm} ({unit_lbl})</b> in <b>{sel_state}</b> shows softening pressure, projected around "
+            f"<b>{naira(dec_pred)} ({dec_pct:+.1f}%)</b> vs. <b>{naira(nov_price)}</b> in November. Buying as needed looks comfortable."
+        )
+    else:
+        msg = (
+            f"<b>{sel_comm} ({unit_lbl})</b> in <b>{sel_state}</b> is projected to stay relatively steady near "
+            f"<b>{naira(dec_pred)} ({dec_pct:+.1f}%)</b> in December, within a likely range of <b>{naira(dec_p10)}–{naira(dec_p90)}</b>."
+        )
+    st.markdown(f"<div class='takeaway-box'>{msg}</div>", unsafe_allow_html=True)
+
+    # Chart window
     if lookback == "2Y":
-        cutoff = hist_s["date"].max() - pd.DateOffset(years=2)
-        hist_plot = hist_s[hist_s["date"] >= cutoff].copy()
+        hist_plot = hist_s[hist_s["date"] >= hist_s["date"].max() - pd.DateOffset(years=2)].copy()
     elif lookback == "4Y":
-        cutoff = hist_s["date"].max() - pd.DateOffset(years=4)
-        hist_plot = hist_s[hist_s["date"] >= cutoff].copy()
+        hist_plot = hist_s[hist_s["date"] >= hist_s["date"].max() - pd.DateOffset(years=4)].copy()
     else:
         hist_plot = hist_s.copy()
 
-    # Fan Chart
     anchor_date = hist_plot["date"].iloc[-1]
     anchor_price = float(hist_plot["price"].iloc[-1])
     fc_dates = [anchor_date] + fcst_s["date"].tolist()
@@ -421,25 +554,21 @@ with tab_forecast:
     fc_p90 = [anchor_price] + fcst_s["p90_price"].tolist()
 
     fig = go.Figure()
-    # Shade historical December months subtly
-    dec_months = hist_plot[hist_plot["date"].dt.month == 12]["date"].tolist()
-    for dm in dec_months:
+    for dm in hist_plot[hist_plot["date"].dt.month == 12]["date"].tolist():
         fig.add_vrect(
             x0=dm - pd.Timedelta(days=14),
             x1=dm + pd.Timedelta(days=14),
-            fillcolor="rgba(201,151,0,0.09)",
+            fillcolor="rgba(200,150,0,0.08)",
             line_width=0,
             layer="below",
         )
-    # Forecast window shade
     fig.add_vrect(
         x0=anchor_date,
         x1=fcst_s["date"].max() + pd.Timedelta(days=12),
-        fillcolor="rgba(11,110,79,0.06)",
+        fillcolor="rgba(11,110,79,0.055)",
         line_width=0,
         layer="below",
     )
-    # P10-P90 fan band
     fig.add_trace(
         go.Scatter(
             x=fc_dates + fc_dates[::-1],
@@ -448,10 +577,9 @@ with tab_forecast:
             fillcolor="rgba(11,110,79,0.16)",
             line=dict(color="rgba(0,0,0,0)"),
             hoverinfo="skip",
-            name="80% Conformal Band (P10–P90)",
+            name="Likely range (80%)",
         )
     )
-    # Historical line
     fig.add_trace(
         go.Scatter(
             x=hist_plot["date"],
@@ -459,64 +587,56 @@ with tab_forecast:
             mode="lines+markers",
             line=dict(color=PINE, width=2.5),
             marker=dict(size=4.5, color=PINE),
-            name="Actual Retail Price (WFP)",
+            name="Actual price",
             hovertemplate="%{x|%b %Y}: ₦%{y:,.0f}<extra></extra>",
         )
     )
-    # Forecast line
     fig.add_trace(
         go.Scatter(
             x=fc_dates,
             y=fc_p50,
             mode="lines+markers",
             line=dict(color=GOLD, width=3, dash="dash"),
-            marker=dict(size=8, color=GOLD, line=dict(width=1.5, color=PINE)),
-            name="OjaPulse Forecast (P50)",
+            marker=dict(size=8.5, color=GOLD, line=dict(width=1.5, color=PINE)),
+            name="Forecast",
             hovertemplate="%{x|%b %Y}: ₦%{y:,.0f}<extra></extra>",
         )
     )
     fig.update_layout(
-        title=f"{sel_comm} ({unit_lbl}) — {sel_state} State | Historical Price & Dec 2026–Feb 2027 Forecast",
-        yaxis_title=f"Retail Price (₦ per {unit_lbl})",
+        title=f"{sel_comm} ({unit_lbl}) · {sel_state} State",
+        yaxis_title=f"Price (₦ / {unit_lbl})",
         xaxis_title="",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
-    st.plotly_chart(style_plotly(fig, height=420), width="stretch")
+    st.plotly_chart(style_plotly(fig, height=405), width="stretch")
+    st.caption("Gold bands highlight past December months; the shaded green zone shows the 3-month forecast window.")
 
-    st.caption(
-        "Subtle gold vertical bands mark past **December** festive months; the shaded green zone on the right marks the **Dec 2026–Feb 2027** ML forecast window."
-    )
-
-    # 3-Month Forecast Table + Local Market Spread
     col_l, col_r = st.columns([1.05, 1.15])
     with col_l:
-        st.markdown("#### 3-Month Outlook")
+        st.markdown("#### 3-Month Price Outlook")
         outlook = fcst_s[["date", "p10_price", "pred_price", "p90_price", "change_vs_nov_pct"]].copy()
         outlook["Month"] = outlook["date"].dt.strftime("%b %Y")
-        outlook["P10 (Low)"] = outlook["p10_price"].map(naira)
-        outlook["Forecast (P50)"] = outlook["pred_price"].map(naira)
-        outlook["P90 (High)"] = outlook["p90_price"].map(naira)
-        outlook["vs Nov 2026"] = outlook["change_vs_nov_pct"].map(lambda x: f"{x:+.1f}%")
+        outlook["Low (P10)"] = outlook["p10_price"].map(naira)
+        outlook["Forecast"] = outlook["pred_price"].map(naira)
+        outlook["High (P90)"] = outlook["p90_price"].map(naira)
+        outlook["vs Nov"] = outlook["change_vs_nov_pct"].map(lambda x: f"{x:+.1f}%")
         st.dataframe(
-            outlook[["Month", "P10 (Low)", "Forecast (P50)", "P90 (High)", "vs Nov 2026"]],
+            outlook[["Month", "Low (P10)", "Forecast", "High (P90)", "vs Nov"]],
             hide_index=True,
             width="stretch",
         )
-
-        # Historical December check for this exact series
         h_dec = dec_state[(dec_state["admin1"] == sel_state) & (dec_state["commodity"] == sel_comm)]
         if not h_dec.empty:
             r = h_dec.iloc[0]
             st.markdown(
-                f"<div class='section-note'><b>Historical December track record ({sel_state}, {sel_comm}):</b> "
-                f"Across <b>{int(r['dec_years'])} past Decembers</b>, median Nov→Dec shift was "
-                f"<b>{r['med_dec_mom_pct']:+.1f}%</b> (inflation-adjusted excess: <b>{r['med_dec_excess_pct']:+.1f}%</b>), "
-                f"rising in <b>{r['pct_years_increased']:.0f}%</b> of years.</div>",
+                f"<div class='info-strip'><b>Past Decembers ({sel_state}, {sel_comm}):</b> "
+                f"Median Nov→Dec shift of <b>{r['med_dec_mom_pct']:+.1f}%</b> across <b>{int(r['dec_years'])} years</b> "
+                f"(rose in <b>{r['pct_years_increased']:.0f}%</b> of Decembers).</div>",
                 unsafe_allow_html=True,
             )
 
     with col_r:
-        st.markdown(f"#### Local Market Spread (Nov 2026 · {sel_state})")
+        st.markdown(f"#### Cheapest vs. Priciest Markets (Nov 2026)")
         mkt_sub = latest_mkt[
             (latest_mkt["admin1"] == sel_state) & (latest_mkt["commodity"] == sel_comm)
         ].sort_values("price")
@@ -527,78 +647,77 @@ with tab_forecast:
                 y="market",
                 orientation="h",
                 color="price",
-                color_continuous_scale=["#2D9B74", "#C99700", "#B42318"],
+                color_continuous_scale=["#0B6E4F", "#C89600", "#B42318"],
                 text=mkt_sub["price"].map(lambda v: f"₦{v:,.0f}"),
             )
             fig_mkt.update_traces(textposition="outside", cliponaxis=False)
             fig_mkt.update_layout(
                 coloraxis_showscale=False,
-                xaxis_title=f"Observed Nov 2026 Price (₦ / {unit_lbl})",
+                xaxis_title=f"Observed Price (₦ / {unit_lbl})",
                 yaxis_title="",
-                title=f"Cheapest vs. Priciest Markets — {sel_comm}",
+                title=f"Market spread for {sel_comm} in {sel_state}",
             )
             st.plotly_chart(style_plotly(fig_mkt, height=300), width="stretch")
-        else:
-            st.info("No market-level breakdown available for this selection.")
 
-    # Statewide Festive Radar
-    st.markdown(f"#### Festive Spike Radar — All {len(avail_comms)} Staples in {sel_state} (Dec 2026 vs Nov 2026)")
+    st.markdown(f"#### Festive Price Radar — {sel_state} State (Dec 2026 vs Nov 2026)")
     state_dec = dec_all[dec_all["admin1"] == sel_state].sort_values("change_vs_nov_pct", ascending=False).copy()
-    state_dec["Signal"] = state_dec["change_vs_nov_pct"].map(lambda x: classify_action(x)[0])
+    state_dec["Guidance"] = state_dec["change_vs_nov_pct"].map(lambda x: classify_action(x)[0])
 
     sc1, sc2 = st.columns(2)
     with sc1:
-        st.markdown("**Highest Predicted Festive Jumps**")
-        top5 = state_dec.head(6)[["commodity", "unit", "nov_2026_price", "pred_price", "change_vs_nov_pct", "Signal"]].copy()
-        top5["Nov 2026"] = top5["nov_2026_price"].map(naira)
-        top5["Dec Forecast"] = top5["pred_price"].map(naira)
-        top5["Shift"] = top5["change_vs_nov_pct"].map(lambda v: f"{v:+.1f}%")
+        st.markdown("**Biggest Expected Increases**")
+        top6 = state_dec.head(6).copy()
+        top6["Nov"] = top6["nov_2026_price"].map(naira)
+        top6["Dec Est."] = top6["pred_price"].map(naira)
+        top6["Shift"] = top6["change_vs_nov_pct"].map(lambda v: f"{v:+.1f}%")
         st.dataframe(
-            top5[["commodity", "unit", "Nov 2026", "Dec Forecast", "Shift", "Signal"]].rename(
-                columns={"commodity": "Commodity", "unit": "Unit"}
+            top6[["commodity", "unit", "Nov", "Dec Est.", "Shift", "Guidance"]].rename(
+                columns={"commodity": "Item", "unit": "Unit"}
             ),
             hide_index=True,
             width="stretch",
         )
     with sc2:
-        st.markdown("**Most Stable / Easing Staples**")
-        bot5 = state_dec.tail(6).sort_values("change_vs_nov_pct")[
-            ["commodity", "unit", "nov_2026_price", "pred_price", "change_vs_nov_pct", "Signal"]
-        ].copy()
-        bot5["Nov 2026"] = bot5["nov_2026_price"].map(naira)
-        bot5["Dec Forecast"] = bot5["pred_price"].map(naira)
-        bot5["Shift"] = bot5["change_vs_nov_pct"].map(lambda v: f"{v:+.1f}%")
+        st.markdown("**Most Stable / Softening Items**")
+        bot6 = state_dec.tail(6).sort_values("change_vs_nov_pct").copy()
+        bot6["Nov"] = bot6["nov_2026_price"].map(naira)
+        bot6["Dec Est."] = bot6["pred_price"].map(naira)
+        bot6["Shift"] = bot6["change_vs_nov_pct"].map(lambda v: f"{v:+.1f}%")
         st.dataframe(
-            bot5[["commodity", "unit", "Nov 2026", "Dec Forecast", "Shift", "Signal"]].rename(
-                columns={"commodity": "Commodity", "unit": "Unit"}
+            bot6[["commodity", "unit", "Nov", "Dec Est.", "Shift", "Guidance"]].rename(
+                columns={"commodity": "Item", "unit": "Unit"}
             ),
             hide_index=True,
             width="stretch",
         )
 
-
-# ==============================================================================
-# TAB 2: FESTIVE BASKET BUDGETER
-# ==============================================================================
-with tab_basket:
-    st.markdown("### Plan Your December Festive Food Budget")
     st.caption(
-        "Estimate how much a realistic festive food basket costs at **Nov 2026 prices** vs. **predicted Dec 2026 prices** (with a cautious P90 upper buffer)."
+        "Note on coverage: Live Nov→Dec 2026 forecasts cover **Borno and Yobe**, the two states with active late-2026 WFP market reporting. "
+        "Switch to the **Seasonality** tab to compare historical December shifts across **14 Nigerian states** including Lagos, Kano, Oyo, Kaduna, and Abia."
     )
 
-    b1, b2 = st.columns([1.2, 2.0])
+
+# ==============================================================================
+# TAB 2: BASKET BUDGET
+# ==============================================================================
+with tab_basket:
+    st.markdown("### Build Your Festive Shopping Budget")
+    st.caption(
+        "Compare buying your staple list at **Nov 2026 prices** versus **projected Dec 2026 prices**, with a cautious upper buffer."
+    )
+
+    b1, b2 = st.columns([1.15, 2.0])
     with b1:
         b_state = st.selectbox("State", active_states, index=0, key="basket_state")
     with b2:
         preset = st.radio(
-            "Household Preset",
-            ["Small (2–3 people)", "Family (4–6 people)", "Extended Hosting (8+)"],
+            "Household size",
+            ["Small (2–3)", "Family (4–6)", "Hosting (8+)"],
             horizontal=True,
             index=1,
         )
 
-    mult = {"Small (2–3 people)": 1, "Family (4–6 people)": 2, "Extended Hosting (8+)": 4}[preset]
-
+    mult = {"Small (2–3)": 1, "Family (4–6)": 2, "Hosting (8+)": 4}[preset]
     default_items = {
         "Rice (local)": 2 * mult,
         "Beans (red)": 1 * mult,
@@ -608,165 +727,133 @@ with tab_basket:
         "Oil (palm)": 1 * mult,
         "Oil (vegetable)": 1 * mult,
         "Meat (beef)": 1 * mult,
-        "Eggs": 1 if mult == 1 else (1 if mult == 2 else 2),
+        "Eggs": 1 if mult <= 2 else 2,
         "Seasoning (maggi cube)": 1,
     }
 
     b_df = dec_all[dec_all["admin1"] == b_state].sort_values("commodity").copy()
-    selected_defaults = [c for c in default_items if c in b_df["commodity"].values]
     picked = st.multiselect(
-        "Customize Basket Staples",
+        "Items in your basket",
         options=b_df["commodity"].tolist(),
-        default=selected_defaults,
+        default=[c for c in default_items if c in b_df["commodity"].values],
     )
 
     if not picked:
-        st.warning("Select at least one staple to build your festive basket.")
+        st.info("Pick at least one item above to calculate your basket budget.")
     else:
-        st.markdown("##### Set Unit Quantities")
-        qty_map = {}
-        cols_q = st.columns(4)
-        for i, item in enumerate(picked):
-            unit_i = b_df.loc[b_df["commodity"] == item, "unit"].iloc[0]
-            with cols_q[i % 4]:
-                qty_map[item] = st.number_input(
-                    f"{item} ({unit_i})",
-                    min_value=0,
-                    max_value=50,
-                    value=int(default_items.get(item, 1)),
-                    step=1,
-                    key=f"qty_{b_state}_{item}",
-                )
+        with st.expander("Adjust unit quantities", expanded=True):
+            qty_map = {}
+            cols_q = st.columns(4)
+            for i, item in enumerate(picked):
+                unit_i = b_df.loc[b_df["commodity"] == item, "unit"].iloc[0]
+                with cols_q[i % 4]:
+                    qty_map[item] = st.number_input(
+                        f"{item} ({unit_i})",
+                        min_value=0,
+                        max_value=50,
+                        value=int(default_items.get(item, 1)),
+                        step=1,
+                        key=f"qty_{b_state}_{item}",
+                    )
 
         calc = b_df[b_df["commodity"].isin(picked)].copy()
         calc["qty"] = calc["commodity"].map(qty_map)
         calc = calc[calc["qty"] > 0].copy()
 
         if calc.empty:
-            st.warning("Set quantity > 0 for at least one item.")
+            st.warning("Set quantity above 0 for at least one item.")
         else:
             calc["nov_total"] = calc["qty"] * calc["nov_2026_price"]
             calc["dec_p50_total"] = calc["qty"] * calc["pred_price"]
-            calc["dec_p10_total"] = calc["qty"] * calc["p10_price"]
             calc["dec_p90_total"] = calc["qty"] * calc["p90_price"]
-            calc["diff_ngn"] = calc["dec_p50_total"] - calc["nov_total"]
-            calc["early_buy_saving"] = np.maximum(0.0, calc["diff_ngn"])
+            calc["early_saving"] = np.maximum(0.0, calc["dec_p50_total"] - calc["nov_total"])
 
             tot_nov = float(calc["nov_total"].sum())
             tot_p50 = float(calc["dec_p50_total"].sum())
             tot_p90 = float(calc["dec_p90_total"].sum())
-            tot_diff_pct = (tot_p50 / tot_nov - 1.0) * 100.0 if tot_nov > 0 else 0.0
-            tot_save = float(calc["early_buy_saving"].sum())
+            tot_pct = (tot_p50 / tot_nov - 1.0) * 100.0 if tot_nov > 0 else 0.0
+            tot_save = float(calc["early_saving"].sum())
 
             bk1, bk2, bk3, bk4 = st.columns(4)
             with bk1:
-                st.markdown(kpi_card("Buy-Now Basket (Nov)", naira(tot_nov), "Observed baseline"), unsafe_allow_html=True)
+                st.markdown(kpi_card("Buy-Now Total (Nov)", naira(tot_nov), "Current market baseline"), unsafe_allow_html=True)
             with bk2:
-                col_d = CRIMSON if tot_diff_pct >= 1.5 else EMERALD
+                d_col = CRIMSON if tot_pct >= 1.5 else EMERALD
                 st.markdown(
                     kpi_card(
-                        "Projected Dec Basket",
+                        "Projected Dec Total",
                         naira(tot_p50),
-                        f"<span style='color:{col_d};'>{tot_diff_pct:+.1f}% ({naira(abs(tot_p50 - tot_nov))} {'more' if tot_p50 >= tot_nov else 'less'})</span>",
+                        f"<span style='color:{d_col};'>{tot_pct:+.1f}% ({naira(abs(tot_p50 - tot_nov))} {'higher' if tot_p50 >= tot_nov else 'lower'})</span>",
+                        variant="gold",
                     ),
                     unsafe_allow_html=True,
                 )
             with bk3:
-                st.markdown(
-                    kpi_card(
-                        "Cautious Budget (P90)",
-                        naira(tot_p90),
-                        "Recommended reserve buffer",
-                    ),
-                    unsafe_allow_html=True,
-                )
+                st.markdown(kpi_card("Safe Budget Buffer", naira(tot_p90), "Upper 80% estimate (P90)", variant="alert"), unsafe_allow_html=True)
             with bk4:
-                st.markdown(
-                    kpi_card(
-                        "Est. Early-Buy Savings",
-                        naira(tot_save),
-                        "By stocking rising staples early",
-                    ),
-                    unsafe_allow_html=True,
-                )
+                st.markdown(kpi_card("Early-Buy Savings", naira(tot_save), "On items forecast to rise"), unsafe_allow_html=True)
 
-            # Basket Comparison Chart
             calc_plot = calc.sort_values("dec_p50_total", ascending=True)
             fig_b = go.Figure()
             fig_b.add_trace(
-                go.Bar(
-                    y=calc_plot["commodity"],
-                    x=calc_plot["nov_total"],
-                    name="Nov 2026 Actual",
-                    orientation="h",
-                    marker_color=PINE,
-                )
+                go.Bar(y=calc_plot["commodity"], x=calc_plot["nov_total"], name="Nov Actual", orientation="h", marker_color=PINE)
             )
             fig_b.add_trace(
-                go.Bar(
-                    y=calc_plot["commodity"],
-                    x=calc_plot["dec_p50_total"],
-                    name="Dec 2026 Forecast (P50)",
-                    orientation="h",
-                    marker_color=GOLD,
-                )
+                go.Bar(y=calc_plot["commodity"], x=calc_plot["dec_p50_total"], name="Dec Forecast", orientation="h", marker_color=GOLD)
             )
             fig_b.update_layout(
                 barmode="group",
-                title=f"Item-by-Item Festive Basket Cost — {b_state} ({preset})",
-                xaxis_title="Estimated Cost (₦)",
+                title=f"Estimated Basket Breakdown — {b_state} ({preset})",
+                xaxis_title="Cost (₦)",
                 yaxis_title="",
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             )
             st.plotly_chart(style_plotly(fig_b, height=max(360, len(calc_plot) * 34)), width="stretch")
 
-            # Exportable shopping plan
             export_df = calc[
                 ["commodity", "unit", "qty", "nov_2026_price", "pred_price", "p90_price", "nov_total", "dec_p50_total", "change_vs_nov_pct"]
             ].copy()
-            export_df["Action"] = export_df["change_vs_nov_pct"].map(lambda x: classify_action(x)[0])
+            export_df["Guidance"] = export_df["change_vs_nov_pct"].map(lambda x: classify_action(x)[0])
             export_df = export_df.rename(
                 columns={
-                    "commodity": "Commodity",
+                    "commodity": "Item",
                     "unit": "Unit",
                     "qty": "Qty",
                     "nov_2026_price": "Nov_Unit_NGN",
-                    "pred_price": "Dec_Forecast_Unit_NGN",
+                    "pred_price": "Dec_Est_Unit_NGN",
                     "p90_price": "Dec_P90_Unit_NGN",
                     "nov_total": "Nov_Total_NGN",
-                    "dec_p50_total": "Dec_Forecast_Total_NGN",
-                    "change_vs_nov_pct": "Expected_Shift_Pct",
+                    "dec_p50_total": "Dec_Est_Total_NGN",
+                    "change_vs_nov_pct": "Shift_Pct",
                 }
             )
             st.dataframe(export_df, hide_index=True, width="stretch")
             st.download_button(
-                "Download Festive Shopping Plan (CSV)",
+                "Download Shopping Plan (CSV)",
                 data=export_df.to_csv(index=False).encode("utf-8"),
-                file_name=f"ojapulse_festive_basket_{b_state.lower()}_dec2026.csv",
+                file_name=f"ojapulse_basket_{b_state.lower()}_dec2026.csv",
                 mime="text/csv",
                 type="primary",
             )
 
 
 # ==============================================================================
-# TAB 3: SEASONAL SPIKE LAB (ALL NIGERIAN STATES + PETROL DRIVER)
+# TAB 3: SEASONALITY (14 NIGERIAN STATES + PETROL DRIVER)
 # ==============================================================================
 with tab_seasonal:
-    st.markdown("### Real Historical Seasonality Across Nigeria (2014–2026)")
+    st.markdown("### Seasonal Food Price Patterns Across Nigeria")
     st.markdown(
-        "<div class='section-note'>This view removes general yearly inflation by computing each month's <b>excess return vs. that year's monthly average</b> — isolating genuine seasonal harvest dips and <b>December festive spikes</b>.</div>",
+        f"<div class='info-strip'>Analyzes <b>{len(audit['states_all_retail'])} Nigerian states</b> ({audit['date_min'][:4]}–Nov 2026), removing each year's overall inflation to reveal true seasonal harvest dips and holiday spikes.</div>",
         unsafe_allow_html=True,
     )
 
-    # Heatmap
-    core_order = (
-        season_comm.groupby("commodity")["n_obs"].sum().sort_values(ascending=False).head(20).index.tolist()
+    core_order = season_comm.groupby("commodity")["n_obs"].sum().sort_values(ascending=False).head(20).index.tolist()
+    hm_pivot = (
+        season_comm[season_comm["commodity"].isin(core_order)]
+        .pivot(index="commodity", columns="month", values="median_excess_pct")
+        .reindex(columns=list(range(1, 13)))
     )
-    hm_data = season_comm[season_comm["commodity"].isin(core_order)].copy()
-    hm_pivot = hm_data.pivot(index="commodity", columns="month", values="median_excess_pct")
-    hm_pivot = hm_pivot.reindex(columns=list(range(1, 13)))
     hm_pivot.columns = [MONTH_NAMES[m] for m in hm_pivot.columns]
-    # Sort by December excess spike descending
     hm_pivot = hm_pivot.sort_values("Dec", ascending=False)
 
     fig_hm = go.Figure(
@@ -782,23 +869,23 @@ with tab_seasonal:
             texttemplate="%{text:+.1f}%",
             textfont=dict(size=10),
             colorbar=dict(title="Excess %"),
-            hovertemplate="<b>%{y}</b> — %{x}: %{z:+.2f}%<extra></extra>",
+            hovertemplate="<b>%{y}</b> · %{x}: %{z:+.2f}%<extra></extra>",
         )
     )
     fig_hm.update_layout(
-        title="Inflation-Adjusted Monthly Price Seasonality (Top 20 Staples, All Monitored States)",
+        title="Inflation-Adjusted Monthly Seasonality (Top 20 Staples)",
         xaxis_title="",
         yaxis_title="",
     )
     st.plotly_chart(style_plotly(fig_hm, height=520), width="stretch")
 
     st.divider()
-    col_s1, col_s2 = st.columns([1.15, 1.0])
+    col_s1, col_s2 = st.columns([1.1, 1.0])
     with col_s1:
-        st.markdown("#### Historical December Shift by State (All 13+ States)")
-        comm_options = sorted(dec_state["commodity"].unique().tolist())
-        default_sc = comm_options.index("Rice (local)") if "Rice (local)" in comm_options else 0
-        sel_sc = st.selectbox("Select Commodity to Compare States", comm_options, index=default_sc)
+        st.markdown("#### Historical December Shift by State")
+        comm_opts = sorted(dec_state["commodity"].unique().tolist())
+        default_sc = comm_opts.index("Rice (local)") if "Rice (local)" in comm_opts else 0
+        sel_sc = st.selectbox("Compare states for", comm_opts, index=default_sc)
         ds_sub = dec_state[dec_state["commodity"] == sel_sc].sort_values("med_dec_mom_pct", ascending=True)
         fig_st = px.bar(
             ds_sub,
@@ -806,170 +893,102 @@ with tab_seasonal:
             y="admin1",
             orientation="h",
             color="med_dec_mom_pct",
-            color_continuous_scale=["#0B6E4F", "#FDE68A", "#B42318"],
+            color_continuous_scale=["#0B6E4F", "#FBE39E", "#B42318"],
             color_continuous_midpoint=0,
             text=ds_sub.apply(lambda r: f"{r['med_dec_mom_pct']:+.1f}% ({int(r['dec_years'])}y)", axis=1),
         )
         fig_st.update_traces(textposition="outside", cliponaxis=False)
         fig_st.update_layout(
             coloraxis_showscale=False,
-            title=f"Median Nov→Dec Retail Price Shift — {sel_sc}",
-            xaxis_title="Median Nov→Dec % Change",
+            title=f"Median Nov→Dec shift — {sel_sc}",
+            xaxis_title="Median Nov→Dec % change",
             yaxis_title="",
         )
         st.plotly_chart(style_plotly(fig_st, height=390), width="stretch")
 
     with col_s2:
-        st.markdown("#### Why Petrol Matters: Fuel vs. Food Index (2018–2026)")
-        fuel_nat = (
-            fuel[fuel["date"] >= "2018-01-01"]
-            .groupby("date", as_index=False)["fuel_price"]
-            .median()
-            .sort_values("date")
-        )
-        rice_nat = (
-            monthly[(monthly["commodity"] == "Rice (local)") & (monthly["date"] >= "2018-01-01")]
-            .groupby("date", as_index=False)["price"]
-            .median()
-            .sort_values("date")
-        )
-        merged_idx = fuel_nat.merge(rice_nat, on="date", how="inner")
-        if not merged_idx.empty:
-            merged_idx["Fuel Index (2018=100)"] = merged_idx["fuel_price"] / merged_idx["fuel_price"].iloc[0] * 100
-            merged_idx["Local Rice Index (2018=100)"] = merged_idx["price"] / merged_idx["price"].iloc[0] * 100
+        st.markdown("#### Petrol vs. Staple Food Co-Movement")
+        fuel_nat = fuel[fuel["date"] >= "2018-01-01"].groupby("date", as_index=False)["fuel_price"].median().sort_values("date")
+        rice_nat = monthly[(monthly["commodity"] == "Rice (local)") & (monthly["date"] >= "2018-01-01")].groupby("date", as_index=False)["price"].median().sort_values("date")
+        merged = fuel_nat.merge(rice_nat, on="date", how="inner")
+        if not merged.empty:
+            merged["Fuel"] = merged["fuel_price"] / merged["fuel_price"].iloc[0] * 100
+            merged["Local Rice"] = merged["price"] / merged["price"].iloc[0] * 100
             fig_f = go.Figure()
-            fig_f.add_trace(
-                go.Scatter(
-                    x=merged_idx["date"],
-                    y=merged_idx["Fuel Index (2018=100)"],
-                    name="Petrol (₦/L, indexed)",
-                    line=dict(color=CRIMSON, width=2.4),
-                )
-            )
-            fig_f.add_trace(
-                go.Scatter(
-                    x=merged_idx["date"],
-                    y=merged_idx["Local Rice Index (2018=100)"],
-                    name="Local Rice (indexed)",
-                    line=dict(color=EMERALD, width=2.4),
-                )
-            )
+            fig_f.add_trace(go.Scatter(x=merged["date"], y=merged["Fuel"], name="Petrol (indexed)", line=dict(color=CRIMSON, width=2.4)))
+            fig_f.add_trace(go.Scatter(x=merged["date"], y=merged["Local Rice"], name="Local Rice (indexed)", line=dict(color=EMERALD, width=2.4)))
             fig_f.update_layout(
-                title="Petrol Price Co-Movement with Staple Food (Indexed, 2018=100)",
-                yaxis_title="Price Index (Base = 100)",
+                title="Price Index Since 2018 (Base = 100)",
+                yaxis_title="Index (2018 = 100)",
                 xaxis_title="",
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             )
             st.plotly_chart(style_plotly(fig_f, height=390), width="stretch")
-        st.caption(
-            "Because transport costs pass straight into Nigerian market prices, **lagged petrol MoM & YoY returns** are engineered directly into OjaPulse's ML feature set."
-        )
+        st.caption("Transport costs pass straight into market prices, so lagged petrol returns are built directly into OjaPulse's model.")
 
 
 # ==============================================================================
-# TAB 4: MODEL LAB & TRANSPARENCY
+# TAB 4: MODEL LAB
 # ==============================================================================
 with tab_ml:
-    st.markdown("### Model Comparison, Calibration & Error Diagnostics")
+    st.markdown("### How OjaPulse Forecasts — Accuracy & Transparency")
     split_info = summary["split_info"]
     st.markdown(
-        f"<div class='section-note'><b>Leak-Free Chronological Design:</b> "
-        f"TRAIN: <code>{split_info['train_period']}</code> ({split_info['train_rows']:,} rows) · "
-        f"VAL: <code>{split_info['val_period']}</code> ({split_info['val_rows']:,} rows, used for model selection & conformal calibration) · "
-        f"TEST: <code>{split_info['test_period']}</code> ({split_info['test_rows']:,} unseen 2026 rows).<br>"
-        f"<b>Target Engineering:</b> Predicting <code>log(price_t / price_{{t-1}})</code> solves tree-model extrapolation failure during Nigeria's high-inflation regime.</div>",
+        f"<div class='info-strip'>Evaluated strictly forward in time: "
+        f"<b>Train</b> <code>{split_info['train_period']}</code> ({split_info['train_rows']:,} rows) → "
+        f"<b>Val</b> <code>{split_info['val_period']}</code> ({split_info['val_rows']:,} rows) → "
+        f"<b>Test</b> <code>{split_info['test_period']}</code> ({split_info['test_rows']:,} unseen 2026 rows).</div>",
         unsafe_allow_html=True,
     )
 
-    # Top operational KPIs
     mk1, mk2, mk3, mk4 = st.columns(4)
     with mk1:
-        st.markdown(
-            kpi_card(
-                "Champion Model",
-                champ_name.replace("HistGradientBoosting", "HGBoost"),
-                f"Selected strictly by lowest VAL MAPE",
-            ),
-            unsafe_allow_html=True,
-        )
+        st.markdown(kpi_card("Selected Model", champ_name.replace("HistGradientBoosting", "HGBoost"), "Chosen by lowest Val MAPE"), unsafe_allow_html=True)
     with mk2:
-        st.markdown(
-            kpi_card(
-                "2026 Test MAPE",
-                f"{champ_entry['test']['mape_pct']:.2f}%",
-                f"95% CI: [{champ_entry['test_ci']['mape_ci_low']:.2f}%, {champ_entry['test_ci']['mape_ci_high']:.2f}%]",
-            ),
-            unsafe_allow_html=True,
-        )
+        st.markdown(kpi_card("Median Error (2026)", f"{champ_entry['test']['mdape_pct']:.2f}%", f"Mean MAPE: {champ_entry['test']['mape_pct']:.2f}%", variant="gold"), unsafe_allow_html=True)
     with mk3:
-        st.markdown(
-            kpi_card(
-                "Conformal 80% Coverage",
-                f"{cal_info['test_calibrated_coverage_pct']:.1f}%",
-                f"Target: 80.0% · raw VAL: {cal_info['val_raw_coverage_pct']:.1f}%",
-            ),
-            unsafe_allow_html=True,
-        )
+        st.markdown(kpi_card("80% Range Hit Rate", f"{cal_info['test_calibrated_coverage_pct']:.1f}%", f"Target: 80.0% (conformalized)"), unsafe_allow_html=True)
     with mk4:
-        st.markdown(
-            kpi_card(
-                "Model Size & Speed",
-                f"{champ_entry['size_mb']:.2f} MB",
-                f"{champ_entry['infer_ms_per_1k']:.1f} ms / 1K predictions",
-            ),
-            unsafe_allow_html=True,
-        )
+        st.markdown(kpi_card("Direction Accuracy", f"{champ_entry['test']['dir_acc_pct']:.1f}%", f"Model size: {champ_entry['size_mb']:.3f} MB"), unsafe_allow_html=True)
 
-    # Comparison table
-    rows_tbl = []
-    for r in summary["model_comparison"]:
-        rows_tbl.append(
-            {
-                "Model": ("★ " if r["model"] == champ_name else "") + r["model"],
-                "VAL MAPE (%)": r["val"]["mape_pct"],
-                "TEST MAPE (%)": r["test"]["mape_pct"],
-                "95% CI (Test MAPE)": f"[{r['test_ci']['mape_ci_low']:.2f}, {r['test_ci']['mape_ci_high']:.2f}]",
-                "TEST MdAPE (%)": r["test"]["mdape_pct"],
-                "TEST MAE (₦)": r["test"]["mae_ngn"],
-                "TEST RMSE (₦)": r["test"]["rmse_ngn"],
-                "TEST WAPE (%)": r["test"]["wape_pct"],
-                "Dir. Acc (%)": r["test"]["dir_acc_pct"],
-                "Train (s)": r["train_time_s"],
-                "Size (MB)": r["size_mb"],
-            }
-        )
-    comp_df = pd.DataFrame(rows_tbl)
-    st.dataframe(comp_df, hide_index=True, width="stretch")
+    rows_tbl = [
+        {
+            "Model": ("★ " if r["model"] == champ_name else "") + r["model"],
+            "Val MAPE (%)": r["val"]["mape_pct"],
+            "Test MAPE (%)": r["test"]["mape_pct"],
+            "95% CI": f"[{r['test_ci']['mape_ci_low']:.2f}, {r['test_ci']['mape_ci_high']:.2f}]",
+            "MdAPE (%)": r["test"]["mdape_pct"],
+            "MAE (₦)": r["test"]["mae_ngn"],
+            "WAPE (%)": r["test"]["wape_pct"],
+            "Dir. Acc (%)": r["test"]["dir_acc_pct"],
+            "Size (MB)": r["size_mb"],
+        }
+        for r in summary["model_comparison"]
+    ]
+    st.dataframe(pd.DataFrame(rows_tbl), hide_index=True, width="stretch")
 
     mc1, mc2 = st.columns(2)
     with mc1:
-        # Bar chart with 95% bootstrap CI
         fig_comp = go.Figure()
-        models_lbl = [r["model"] for r in summary["model_comparison"]]
+        m_lbl = [r["model"] for r in summary["model_comparison"]]
         mapes = [r["test"]["mape_pct"] for r in summary["model_comparison"]]
         err_hi = [r["test_ci"]["mape_ci_high"] - r["test"]["mape_pct"] for r in summary["model_comparison"]]
         err_lo = [r["test"]["mape_pct"] - r["test_ci"]["mape_ci_low"] for r in summary["model_comparison"]]
-        colors = [GOLD if m == champ_name else EMERALD for m in models_lbl]
         fig_comp.add_trace(
             go.Bar(
-                x=models_lbl,
+                x=m_lbl,
                 y=mapes,
-                marker_color=colors,
+                marker_color=[GOLD if m == champ_name else EMERALD for m in m_lbl],
                 error_y=dict(type="data", symmetric=False, array=err_hi, arrayminus=err_lo, color=PINE),
                 text=[f"{v:.2f}%" for v in mapes],
                 textposition="outside",
             )
         )
-        fig_comp.update_layout(
-            title="Test MAPE (%) by Model (with 95% Bootstrap CI)",
-            yaxis_title="MAPE (%) — lower is better",
-            xaxis_title="",
-        )
-        st.plotly_chart(style_plotly(fig_comp, height=380), width="stretch")
+        fig_comp.update_layout(title="2026 Test MAPE (%) with 95% Bootstrap CI", yaxis_title="MAPE (%) — lower is better", xaxis_title="")
+        st.plotly_chart(style_plotly(fig_comp, height=370), width="stretch")
 
     with mc2:
-        # Feature Importance
-        fi_top = feat_imp.head(14).sort_values("importance_mean", ascending=True)
+        fi_top = feat_imp.head(12).sort_values("importance_mean", ascending=True)
         fig_fi = go.Figure(
             go.Bar(
                 x=fi_top["importance_mean"],
@@ -979,16 +998,11 @@ with tab_ml:
                 error_x=dict(type="data", array=fi_top["importance_std"], color=PINE),
             )
         )
-        fig_fi.update_layout(
-            title="Permutation Feature Importance (Top 14 · 2026 Test Set)",
-            xaxis_title="Increase in Log-Return MAE when shuffled",
-            yaxis_title="",
-        )
-        st.plotly_chart(style_plotly(fig_fi, height=380), width="stretch")
+        fig_fi.update_layout(title="Top Forecast Drivers (Permutation Importance)", xaxis_title="Log-Return MAE increase when shuffled", yaxis_title="")
+        st.plotly_chart(style_plotly(fig_fi, height=370), width="stretch")
 
     mc3, mc4 = st.columns(2)
     with mc3:
-        # Actual vs Predicted
         sample_tp = test_preds.sample(min(1000, len(test_preds)), random_state=42)
         max_v = float(max(sample_tp["price"].max(), sample_tp["pred_price"].max()))
         fig_avp = go.Figure()
@@ -997,71 +1011,34 @@ with tab_ml:
                 x=sample_tp["price"],
                 y=sample_tp["pred_price"],
                 mode="markers",
-                marker=dict(size=5, color=EMERALD, opacity=0.45),
-                name="2026 Test Observations",
+                marker=dict(size=5.5, color=EMERALD, opacity=0.45),
+                name="2026 Test rows",
                 hovertemplate="Actual: ₦%{x:,.0f}<br>Pred: ₦%{y:,.0f}<extra></extra>",
             )
         )
-        fig_avp.add_trace(
-            go.Scatter(
-                x=[0, max_v],
-                y=[0, max_v],
-                mode="lines",
-                line=dict(color=CRIMSON, dash="dash", width=2),
-                name="Perfect Prediction",
-            )
-        )
+        fig_avp.add_trace(go.Scatter(x=[0, max_v], y=[0, max_v], mode="lines", line=dict(color=CRIMSON, dash="dash", width=2), name="Perfect fit"))
         fig_avp.update_layout(
-            title=f"Actual vs. Predicted Prices — 2026 Test Set (R² = {champ_entry['test']['r2_price']:.4f})",
-            xaxis_title="Actual Price (₦)",
-            yaxis_title="Predicted Price (₦)",
+            title=f"Actual vs. Predicted (R² = {champ_entry['test']['r2_price']:.4f})",
+            xaxis_title="Actual (₦)",
+            yaxis_title="Predicted (₦)",
             hovermode="closest",
         )
-        st.plotly_chart(style_plotly(fig_avp, height=360), width="stretch")
+        st.plotly_chart(style_plotly(fig_avp, height=350), width="stretch")
 
     with mc4:
-        # Residual distribution
         clipped_err = np.clip(test_preds["signed_err_pct"].values, -45, 45)
-        fig_res = go.Figure(
-            go.Histogram(x=clipped_err, nbinsx=45, marker_color=PINE, opacity=0.82, name="% Error")
-        )
+        fig_res = go.Figure(go.Histogram(x=clipped_err, nbinsx=42, marker_color=PINE, opacity=0.82))
         fig_res.add_vline(x=0, line_dash="dash", line_color=GOLD, line_width=2.2)
-        fig_res.update_layout(
-            title="Test Percentage Error Distribution (Pred − Actual) / Actual",
-            xaxis_title="Percentage Error (%) [clipped ±45% for display]",
-            yaxis_title="Count",
-        )
-        st.plotly_chart(style_plotly(fig_res, height=360), width="stretch")
+        fig_res.update_layout(title="Percentage Error Distribution (2026 Test)", xaxis_title="Error (%) [clipped ±45%]", yaxis_title="Count")
+        st.plotly_chart(style_plotly(fig_res, height=350), width="stretch")
 
-    # Slice Error Analysis
-    st.markdown("#### Slice-Based Error Analysis & Time-Series CV Stability")
-    sl_tab1, sl_tab2, sl_tab3, sl_tab4 = st.tabs(
-        ["By Commodity", "By State", "By Month (incl. Dec 2025)", "5-Fold TimeSeries CV"]
-    )
-    with sl_tab1:
-        sc_show = slice_comm.copy()
-        sc_show["mae_ngn"] = sc_show["mae_ngn"].map(lambda x: round(x, 1))
-        sc_show["mape_pct"] = sc_show["mape_pct"].map(lambda x: round(x, 2))
-        sc_show["median_ape_pct"] = sc_show["median_ape_pct"].map(lambda x: round(x, 2))
-        sc_show["bias_pct"] = sc_show["bias_pct"].map(lambda x: round(x, 2))
-        st.dataframe(
-            sc_show.rename(
-                columns={
-                    "commodity": "Commodity",
-                    "category": "Category",
-                    "n": "Test Rows",
-                    "mae_ngn": "MAE (₦)",
-                    "mape_pct": "MAPE (%)",
-                    "median_ape_pct": "MdAPE (%)",
-                    "bias_pct": "Bias (%)",
-                }
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-    with sl_tab2:
+    st.markdown("#### Error Breakdown")
+    sl1, sl2, sl3, sl4 = st.tabs(["By Item", "By State", "By Month", "Time-Series CV"])
+    with sl1:
+        st.dataframe(slice_comm.round(2), hide_index=True, width="stretch")
+    with sl2:
         st.dataframe(slice_state.round(2), hide_index=True, width="stretch")
-    with sl_tab3:
+    with sl3:
         fig_m = px.bar(
             slice_month,
             x="month",
@@ -1071,35 +1048,28 @@ with tab_ml:
             color_discrete_map={"Val (2025)": GOLD, "Test (2026)": EMERALD},
         )
         fig_m.update_xaxes(tickmode="array", tickvals=list(range(1, 13)), ticktext=[MONTH_NAMES[i] for i in range(1, 13)])
-        fig_m.update_layout(
-            title="Monthly Forecast Error (MAPE %) — Val (2025) vs Test (2026)",
-            xaxis_title="Month",
-            yaxis_title="MAPE (%)",
-        )
-        st.plotly_chart(style_plotly(fig_m, height=340), width="stretch")
-    with sl_tab4:
-        cv_df = pd.DataFrame(summary["cv_5fold_timeseries"])
-        st.dataframe(
-            cv_df.rename(
-                columns={
-                    "fold": "Fold",
-                    "val_start": "Val Start",
-                    "val_end": "Val End",
-                    "mape_pct": "MAPE (%)",
-                    "mae_ngn": "MAE (₦)",
-                }
-            ),
-            hide_index=True,
-            width="stretch",
-        )
+        fig_m.update_layout(title="Monthly Forecast Error (MAPE %)", xaxis_title="", yaxis_title="MAPE (%)")
+        st.plotly_chart(style_plotly(fig_m, height=330), width="stretch")
+    with sl4:
+        st.dataframe(pd.DataFrame(summary["cv_5fold_timeseries"]), hide_index=True, width="stretch")
 
-    with st.expander("Methodology, Assumptions & Honest Data Limitations"):
+    with st.expander("Methodology & Data Notes"):
         st.markdown(
             f"""
-            1. **Data Quality Audit:** Loaded `{audit['raw_rows']:,}` raw rows from WFP/HDX (`{audit['date_min']}` to `{audit['date_max']}`). Zero missing values, zero negative/zero prices, zero duplicate market-commodity-month keys. Kept `{audit['retail_rows_kept']:,}` comparable retail NGN rows (`{audit['rows_dropped_unit_mismatch']}` dropped for unit mismatch).
-            2. **Geographic Coverage Limitation:** WFP monitored **13–14 Nigerian states** during 2014–2023, but active **2026** field retail monitoring focuses on **Borno and Yobe** ({audit['markets_2026_nov']} markets updated Nov 2026). Rather than inventing or stale-projecting 2026 prices for unmonitored states (e.g., Lagos/Kano), OjaPulse limits live Dec 2026 forecasts to actively monitored states while displaying all 13+ states in historical seasonality views.
-            3. **Why Log-Return Forecasting?** Nigerian nominal food prices climbed sharply between 2022 and 2026. Tree models trained on raw prices cannot extrapolate above their training maximum. Predicting `log(p_t / p_{{t-1}})` and reconstructing `p_hat_t = p_{{t-1}} × exp(r_hat)` makes models inflation-regime resilient.
-            4. **Strict Zero-Leakage Discipline:** Every lag, rolling average, national inflation pulse, petrol lag, and commodity-month seasonal prior uses strictly past (`t-1` and earlier) observations. All scalers, imputers, and encoders are fit exclusively on `TRAIN`.
-            5. **Conformalized Quantile Intervals:** `HistGradientBoosting` P10/P90 quantile models are calibrated via split-conformal adjustment (`+{cal_info['cqr_adjustment_log']:.4f}` log-return margin from `VAL`) to deliver reliable empirical 80% coverage on unseen 2026 data (**{cal_info['test_calibrated_coverage_pct']:.1f}%** achieved).
+            - **Data source:** {audit['raw_rows']:,} raw records from the [World Food Programme Nigeria Food Prices dataset]({summary['data_url']}) ({audit['date_min']} – {audit['date_max']}). Filtered to {audit['retail_rows_kept']:,} comparable Retail NGN records (0 nulls, 0 duplicates, unit mismatches removed).
+            - **Inflation-resilient modeling:** Rather than predicting raw NGN prices (where trees cannot extrapolate past training highs), OjaPulse forecasts **monthly log returns** `log(p_t / p_{{t-1}})` with monotonic year trends removed to prevent 2024 peak inflation from biasing 2025–2026 predictions.
+            - **Uncertainty bands:** Conformalized `HistGradientBoosting` P10/P90 quantile models adjusted on 2025 validation residuals (`+{cal_info['cqr_adjustment_log']:.4f}` log margin), reaching **{cal_info['test_calibrated_coverage_pct']:.1f}%** empirical coverage on unseen 2026 data.
+            - **Coverage honesty:** Live 2026 forecasts cover **Borno and Yobe** ({audit['markets_2026_nov']} active markets). Historical seasonality spans all **{len(audit['states_all_retail'])}** WFP-monitored Nigerian states. Expanding to all 36 states + FCT via Nigeria's NBS *Selected Food Price Watch* is on the roadmap.
             """
         )
+
+# Clean Product Footer
+st.markdown(
+    f"""
+    <div class="app-footer">
+        <div><b>OjaPulse</b> · Open food-price intelligence for Nigerian markets</div>
+        <div>Data: <a href="{summary['data_url']}" target="_blank">WFP Nigeria Food Prices (HDX)</a> · Updated {f_sum['latest_observed_date']} · Probabilistic estimates, not financial advice</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
