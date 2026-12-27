@@ -1,0 +1,356 @@
+admin1,admin2,market,commodity,unit,category,price,priceflag
+Borno,Gwoza,Pulka,Maize flour,2.1 KG,cereals and tubers,2800.0,aggregate
+Borno,Gwoza,Pulka,Millet,2.6 KG,cereals and tubers,1300.0,aggregate
+Borno,Gwoza,Pulka,Rice (imported),2.8 KG,cereals and tubers,4500.0,aggregate
+Borno,Gwoza,Pulka,Rice (local),2.7 KG,cereals and tubers,3300.0,aggregate
+Borno,Gwoza,Pulka,Sorghum,2.7 KG,cereals and tubers,700.0,aggregate
+Borno,Gwoza,Pulka,Yam,2.5 KG,cereals and tubers,3000.0,aggregate
+Borno,Gwoza,Pulka,Eggs,30 pcs,"meat, fish and eggs",7500.0,aggregate
+Borno,Gwoza,Pulka,Fish,KG,"meat, fish and eggs",1500.0,aggregate
+Borno,Gwoza,Pulka,Meat (beef),KG,"meat, fish and eggs",8000.0,aggregate
+Borno,Gwoza,Pulka,Meat (goat),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Gwoza,Pulka,Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Borno,Gwoza,Pulka,Salt,250 G,miscellaneous food,200.0,aggregate
+Borno,Gwoza,Pulka,Seasoning (maggi cube),400 G,miscellaneous food,1600.0,aggregate
+Borno,Gwoza,Pulka,Sugar,500 G,miscellaneous food,1000.0,aggregate
+Borno,Gwoza,Pulka,Oil (palm),L,oil and fats,2125.0,aggregate
+Borno,Gwoza,Pulka,Oil (vegetable),L,oil and fats,2250.0,aggregate
+Borno,Gwoza,Pulka,Beans (red),2.5 KG,pulses and nuts,3200.0,aggregate
+Borno,Gwoza,Pulka,Beans (white),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Gwoza,Pulka,Cowpeas,2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Gwoza,Pulka,Groundnuts,2.2 KG,pulses and nuts,3000.0,aggregate
+Borno,Gwoza,Pulka,Onions,0.5 KG,vegetables and fruits,500.0,aggregate
+Borno,Gwoza,Pulka,Oranges,400 G,vegetables and fruits,600.0,aggregate
+Borno,Gwoza,Pulka,Spinach,300 G,vegetables and fruits,200.0,aggregate
+Borno,Gwoza,Pulka,Tomatoes,0.5 KG,vegetables and fruits,500.0,aggregate
+Borno,Gwoza,Pulka,Watermelons,2.1 KG,vegetables and fruits,1000.0,aggregate
+Borno,Konduga,Abba Gamaram,Maize flour,2.1 KG,cereals and tubers,1600.0,aggregate
+Borno,Konduga,Abba Gamaram,Millet,2.6 KG,cereals and tubers,1350.0,aggregate
+Borno,Konduga,Abba Gamaram,Rice (imported),2.8 KG,cereals and tubers,6000.0,aggregate
+Borno,Konduga,Abba Gamaram,Rice (local),2.7 KG,cereals and tubers,3400.0,aggregate
+Borno,Konduga,Abba Gamaram,Sorghum,2.7 KG,cereals and tubers,1300.0,aggregate
+Borno,Konduga,Abba Gamaram,Yam,2.5 KG,cereals and tubers,2000.0,aggregate
+Borno,Konduga,Abba Gamaram,Eggs,30 pcs,"meat, fish and eggs",6200.0,aggregate
+Borno,Konduga,Abba Gamaram,Meat (beef),KG,"meat, fish and eggs",8000.0,aggregate
+Borno,Konduga,Abba Gamaram,Meat (goat),KG,"meat, fish and eggs",8000.0,aggregate
+Borno,Konduga,Abba Gamaram,Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Borno,Konduga,Abba Gamaram,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Konduga,Abba Gamaram,Seasoning (maggi cube),400 G,miscellaneous food,1600.0,aggregate
+Borno,Konduga,Abba Gamaram,Sugar,500 G,miscellaneous food,1120.0,aggregate
+Borno,Konduga,Abba Gamaram,Oil (palm),L,oil and fats,2625.0,aggregate
+Borno,Konduga,Abba Gamaram,Oil (vegetable),L,oil and fats,3062.5,aggregate
+Borno,Konduga,Abba Gamaram,Beans (red),2.5 KG,pulses and nuts,3350.0,aggregate
+Borno,Konduga,Abba Gamaram,Beans (white),2.5 KG,pulses and nuts,4000.0,aggregate
+Borno,Konduga,Abba Gamaram,Cowpeas,2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Konduga,Abba Gamaram,Groundnuts,2.2 KG,pulses and nuts,3200.0,aggregate
+Borno,Konduga,Abba Gamaram,Bananas,1.3 KG,vegetables and fruits,1500.0,aggregate
+Borno,Konduga,Abba Gamaram,Onions,0.5 KG,vegetables and fruits,1000.0,aggregate
+Borno,Konduga,Abba Gamaram,Oranges,400 G,vegetables and fruits,500.0,aggregate
+Borno,Konduga,Abba Gamaram,Spinach,300 G,vegetables and fruits,200.0,aggregate
+Borno,Konduga,Abba Gamaram,Tomatoes,0.5 KG,vegetables and fruits,450.0,aggregate
+Borno,Konduga,Abba Gamaram,Watermelons,2.1 KG,vegetables and fruits,1500.0,aggregate
+Borno,Konduga,Baga Road,Maize flour,2.1 KG,cereals and tubers,1800.0,aggregate
+Borno,Konduga,Baga Road,Millet,2.6 KG,cereals and tubers,1500.0,aggregate
+Borno,Konduga,Baga Road,Rice (imported),2.8 KG,cereals and tubers,4000.0,aggregate
+Borno,Konduga,Baga Road,Rice (local),2.7 KG,cereals and tubers,3000.0,aggregate
+Borno,Konduga,Baga Road,Sorghum,2.7 KG,cereals and tubers,1500.0,aggregate
+Borno,Konduga,Baga Road,Yam,2.5 KG,cereals and tubers,4000.0,aggregate
+Borno,Konduga,Baga Road,Eggs,30 pcs,"meat, fish and eggs",6000.0,aggregate
+Borno,Konduga,Baga Road,Fish,KG,"meat, fish and eggs",3000.0,aggregate
+Borno,Konduga,Baga Road,Meat (beef),KG,"meat, fish and eggs",5000.0,aggregate
+Borno,Konduga,Baga Road,Meat (goat),KG,"meat, fish and eggs",6000.0,aggregate
+Borno,Konduga,Baga Road,Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Borno,Konduga,Baga Road,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Konduga,Baga Road,Seasoning (maggi cube),400 G,miscellaneous food,1500.0,aggregate
+Borno,Konduga,Baga Road,Sugar,500 G,miscellaneous food,1200.0,aggregate
+Borno,Konduga,Baga Road,Oil (palm),L,oil and fats,2500.0,aggregate
+Borno,Konduga,Baga Road,Oil (vegetable),L,oil and fats,4500.0,aggregate
+Borno,Konduga,Baga Road,Beans (red),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Konduga,Baga Road,Beans (white),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Konduga,Baga Road,Cowpeas,2.5 KG,pulses and nuts,2800.0,aggregate
+Borno,Konduga,Baga Road,Groundnuts,2.2 KG,pulses and nuts,3000.0,aggregate
+Borno,Konduga,Baga Road,Bananas,1.3 KG,vegetables and fruits,500.0,aggregate
+Borno,Konduga,Baga Road,Onions,0.5 KG,vegetables and fruits,300.0,aggregate
+Borno,Konduga,Baga Road,Oranges,400 G,vegetables and fruits,400.0,aggregate
+Borno,Konduga,Baga Road,Spinach,300 G,vegetables and fruits,100.0,aggregate
+Borno,Konduga,Baga Road,Tomatoes,0.5 KG,vegetables and fruits,200.0,aggregate
+Borno,Konduga,Baga Road,Watermelons,2.1 KG,vegetables and fruits,1500.0,aggregate
+Borno,Konduga,Banki,Maize flour,2.1 KG,cereals and tubers,2400.0,aggregate
+Borno,Konduga,Banki,Millet,2.6 KG,cereals and tubers,1100.0,aggregate
+Borno,Konduga,Banki,Rice (imported),2.8 KG,cereals and tubers,4000.0,aggregate
+Borno,Konduga,Banki,Rice (local),2.7 KG,cereals and tubers,3400.0,aggregate
+Borno,Konduga,Banki,Sorghum,2.7 KG,cereals and tubers,1000.0,aggregate
+Borno,Konduga,Banki,Yam,2.5 KG,cereals and tubers,3500.0,aggregate
+Borno,Konduga,Banki,Eggs,30 pcs,"meat, fish and eggs",7000.0,aggregate
+Borno,Konduga,Banki,Meat (beef),KG,"meat, fish and eggs",5000.0,aggregate
+Borno,Konduga,Banki,Meat (goat),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Konduga,Banki,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Konduga,Banki,Seasoning (maggi cube),400 G,miscellaneous food,1650.0,aggregate
+Borno,Konduga,Banki,Sugar,500 G,miscellaneous food,1000.0,aggregate
+Borno,Konduga,Banki,Oil (palm),L,oil and fats,3200.0,aggregate
+Borno,Konduga,Banki,Oil (vegetable),L,oil and fats,3400.0,aggregate
+Borno,Konduga,Banki,Beans (red),2.5 KG,pulses and nuts,2800.0,aggregate
+Borno,Konduga,Banki,Beans (white),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Konduga,Banki,Cowpeas,2.5 KG,pulses and nuts,2400.0,aggregate
+Borno,Konduga,Banki,Groundnuts,2.2 KG,pulses and nuts,4000.0,aggregate
+Borno,Konduga,Banki,Bananas,1.3 KG,vegetables and fruits,1000.0,aggregate
+Borno,Konduga,Banki,Onions,0.5 KG,vegetables and fruits,600.0,aggregate
+Borno,Konduga,Banki,Oranges,400 G,vegetables and fruits,500.0,aggregate
+Borno,Konduga,Banki,Tomatoes,0.5 KG,vegetables and fruits,500.0,aggregate
+Borno,Konduga,Banki,Watermelons,2.1 KG,vegetables and fruits,2000.0,aggregate
+Borno,Konduga,Bullunkutu,Maize flour,2.1 KG,cereals and tubers,1800.0,aggregate
+Borno,Konduga,Bullunkutu,Millet,2.6 KG,cereals and tubers,1500.0,aggregate
+Borno,Konduga,Bullunkutu,Rice (imported),2.8 KG,cereals and tubers,5000.0,aggregate
+Borno,Konduga,Bullunkutu,Rice (local),2.7 KG,cereals and tubers,3000.0,aggregate
+Borno,Konduga,Bullunkutu,Sorghum,2.7 KG,cereals and tubers,1500.0,aggregate
+Borno,Konduga,Bullunkutu,Yam,2.5 KG,cereals and tubers,4000.0,aggregate
+Borno,Konduga,Bullunkutu,Eggs,30 pcs,"meat, fish and eggs",6000.0,aggregate
+Borno,Konduga,Bullunkutu,Fish,KG,"meat, fish and eggs",3000.0,aggregate
+Borno,Konduga,Bullunkutu,Meat (beef),KG,"meat, fish and eggs",5000.0,aggregate
+Borno,Konduga,Bullunkutu,Meat (goat),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Konduga,Bullunkutu,Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Borno,Konduga,Bullunkutu,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Konduga,Bullunkutu,Seasoning (maggi cube),400 G,miscellaneous food,1500.0,aggregate
+Borno,Konduga,Bullunkutu,Sugar,500 G,miscellaneous food,1200.0,aggregate
+Borno,Konduga,Bullunkutu,Oil (palm),L,oil and fats,2500.0,aggregate
+Borno,Konduga,Bullunkutu,Oil (vegetable),L,oil and fats,4500.0,aggregate
+Borno,Konduga,Bullunkutu,Beans (red),2.5 KG,pulses and nuts,2750.0,aggregate
+Borno,Konduga,Bullunkutu,Beans (white),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Konduga,Bullunkutu,Cowpeas,2.5 KG,pulses and nuts,2800.0,aggregate
+Borno,Konduga,Bullunkutu,Groundnuts,2.2 KG,pulses and nuts,3000.0,aggregate
+Borno,Konduga,Bullunkutu,Bananas,1.3 KG,vegetables and fruits,500.0,aggregate
+Borno,Konduga,Bullunkutu,Onions,0.5 KG,vegetables and fruits,300.0,aggregate
+Borno,Konduga,Bullunkutu,Oranges,400 G,vegetables and fruits,400.0,aggregate
+Borno,Konduga,Bullunkutu,Spinach,300 G,vegetables and fruits,100.0,aggregate
+Borno,Konduga,Bullunkutu,Tomatoes,0.5 KG,vegetables and fruits,200.0,aggregate
+Borno,Konduga,Bullunkutu,Watermelons,2.1 KG,vegetables and fruits,1500.0,aggregate
+Borno,Mafa,Mafa,Maize flour,2.1 KG,cereals and tubers,1350.0,aggregate
+Borno,Mafa,Mafa,Millet,2.6 KG,cereals and tubers,1075.0,aggregate
+Borno,Mafa,Mafa,Rice (imported),2.8 KG,cereals and tubers,3900.0,aggregate
+Borno,Mafa,Mafa,Rice (local),2.7 KG,cereals and tubers,3300.0,aggregate
+Borno,Mafa,Mafa,Sorghum,2.7 KG,cereals and tubers,825.0,aggregate
+Borno,Mafa,Mafa,Yam,2.5 KG,cereals and tubers,3500.0,aggregate
+Borno,Mafa,Mafa,Eggs,30 pcs,"meat, fish and eggs",7400.0,aggregate
+Borno,Mafa,Mafa,Fish,KG,"meat, fish and eggs",1850.0,aggregate
+Borno,Mafa,Mafa,Meat (beef),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Mafa,Mafa,Meat (goat),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Mafa,Mafa,Milk (powder),400 G,milk and dairy,6000.0,aggregate
+Borno,Mafa,Mafa,Salt,250 G,miscellaneous food,287.5,aggregate
+Borno,Mafa,Mafa,Seasoning (maggi cube),400 G,miscellaneous food,1700.0,aggregate
+Borno,Mafa,Mafa,Sugar,500 G,miscellaneous food,1070.0,aggregate
+Borno,Mafa,Mafa,Oil (palm),L,oil and fats,2950.0,aggregate
+Borno,Mafa,Mafa,Oil (vegetable),L,oil and fats,3350.0,aggregate
+Borno,Mafa,Mafa,Beans (red),2.5 KG,pulses and nuts,3150.0,aggregate
+Borno,Mafa,Mafa,Beans (white),2.5 KG,pulses and nuts,2600.0,aggregate
+Borno,Mafa,Mafa,Cowpeas,2.5 KG,pulses and nuts,2300.0,aggregate
+Borno,Mafa,Mafa,Groundnuts,2.2 KG,pulses and nuts,3450.0,aggregate
+Borno,Mafa,Mafa,Bananas,1.3 KG,vegetables and fruits,650.0,aggregate
+Borno,Mafa,Mafa,Onions,0.5 KG,vegetables and fruits,375.0,aggregate
+Borno,Mafa,Mafa,Oranges,400 G,vegetables and fruits,350.0,aggregate
+Borno,Mafa,Mafa,Spinach,300 G,vegetables and fruits,100.0,aggregate
+Borno,Mafa,Mafa,Tomatoes,0.5 KG,vegetables and fruits,212.5,aggregate
+Borno,Mafa,Mafa,Watermelons,2.1 KG,vegetables and fruits,975.0,aggregate
+Borno,Maiduguri,Budum,Maize flour,2.1 KG,cereals and tubers,1800.0,aggregate
+Borno,Maiduguri,Budum,Millet,2.6 KG,cereals and tubers,1100.0,aggregate
+Borno,Maiduguri,Budum,Rice (local),2.7 KG,cereals and tubers,3300.0,aggregate
+Borno,Maiduguri,Budum,Sorghum,2.7 KG,cereals and tubers,1200.0,aggregate
+Borno,Maiduguri,Budum,Yam,2.5 KG,cereals and tubers,1500.0,aggregate
+Borno,Maiduguri,Budum,Eggs,30 pcs,"meat, fish and eggs",6800.0,aggregate
+Borno,Maiduguri,Budum,Fish,KG,"meat, fish and eggs",2500.0,aggregate
+Borno,Maiduguri,Budum,Meat (beef),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Maiduguri,Budum,Meat (goat),KG,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Budum,Milk (powder),400 G,milk and dairy,4500.0,aggregate
+Borno,Maiduguri,Budum,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Maiduguri,Budum,Seasoning (maggi cube),400 G,miscellaneous food,1500.0,aggregate
+Borno,Maiduguri,Budum,Sugar,500 G,miscellaneous food,1200.0,aggregate
+Borno,Maiduguri,Budum,Oil (palm),L,oil and fats,4375.0,aggregate
+Borno,Maiduguri,Budum,Oil (vegetable),L,oil and fats,5000.0,aggregate
+Borno,Maiduguri,Budum,Beans (red),2.5 KG,pulses and nuts,4000.0,aggregate
+Borno,Maiduguri,Budum,Beans (white),2.5 KG,pulses and nuts,2600.0,aggregate
+Borno,Maiduguri,Budum,Cowpeas,2.5 KG,pulses and nuts,3600.0,aggregate
+Borno,Maiduguri,Budum,Groundnuts,2.2 KG,pulses and nuts,5500.0,aggregate
+Borno,Maiduguri,Budum,Bananas,1.3 KG,vegetables and fruits,700.0,aggregate
+Borno,Maiduguri,Budum,Onions,0.5 KG,vegetables and fruits,200.0,aggregate
+Borno,Maiduguri,Budum,Oranges,400 G,vegetables and fruits,400.0,aggregate
+Borno,Maiduguri,Budum,Spinach,300 G,vegetables and fruits,150.0,aggregate
+Borno,Maiduguri,Budum,Tomatoes,0.5 KG,vegetables and fruits,200.0,aggregate
+Borno,Maiduguri,Budum,Watermelons,2.1 KG,vegetables and fruits,1500.0,aggregate
+Borno,Maiduguri,Custom,Maize flour,2.1 KG,cereals and tubers,1700.0,aggregate
+Borno,Maiduguri,Custom,Millet,2.6 KG,cereals and tubers,1150.0,aggregate
+Borno,Maiduguri,Custom,Rice (local),2.7 KG,cereals and tubers,3350.0,aggregate
+Borno,Maiduguri,Custom,Sorghum,2.7 KG,cereals and tubers,1200.0,aggregate
+Borno,Maiduguri,Custom,Yam,2.5 KG,cereals and tubers,1750.0,aggregate
+Borno,Maiduguri,Custom,Eggs,30 pcs,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Custom,Fish,KG,"meat, fish and eggs",2500.0,aggregate
+Borno,Maiduguri,Custom,Meat (beef),KG,"meat, fish and eggs",7250.0,aggregate
+Borno,Maiduguri,Custom,Meat (goat),KG,"meat, fish and eggs",7000.0,aggregate
+Borno,Maiduguri,Custom,Milk (powder),400 G,milk and dairy,4250.0,aggregate
+Borno,Maiduguri,Custom,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Maiduguri,Custom,Seasoning (maggi cube),400 G,miscellaneous food,1550.0,aggregate
+Borno,Maiduguri,Custom,Sugar,500 G,miscellaneous food,1150.0,aggregate
+Borno,Maiduguri,Custom,Oil (palm),L,oil and fats,3187.5,aggregate
+Borno,Maiduguri,Custom,Oil (vegetable),L,oil and fats,3687.5,aggregate
+Borno,Maiduguri,Custom,Beans (red),2.5 KG,pulses and nuts,3650.0,aggregate
+Borno,Maiduguri,Custom,Beans (white),2.5 KG,pulses and nuts,2600.0,aggregate
+Borno,Maiduguri,Custom,Cowpeas,2.5 KG,pulses and nuts,3000.0,aggregate
+Borno,Maiduguri,Custom,Groundnuts,2.2 KG,pulses and nuts,4250.0,aggregate
+Borno,Maiduguri,Custom,Bananas,1.3 KG,vegetables and fruits,1075.0,aggregate
+Borno,Maiduguri,Custom,Onions,0.5 KG,vegetables and fruits,550.0,aggregate
+Borno,Maiduguri,Custom,Oranges,400 G,vegetables and fruits,425.0,aggregate
+Borno,Maiduguri,Custom,Spinach,300 G,vegetables and fruits,175.0,aggregate
+Borno,Maiduguri,Custom,Tomatoes,0.5 KG,vegetables and fruits,250.0,aggregate
+Borno,Maiduguri,Custom,Watermelons,2.1 KG,vegetables and fruits,1500.0,aggregate
+Borno,Maiduguri,Monday,Maize flour,2.1 KG,cereals and tubers,1950.0,aggregate
+Borno,Maiduguri,Monday,Millet,2.6 KG,cereals and tubers,1200.0,aggregate
+Borno,Maiduguri,Monday,Rice (imported),2.8 KG,cereals and tubers,5300.0,aggregate
+Borno,Maiduguri,Monday,Rice (local),2.7 KG,cereals and tubers,3500.0,aggregate
+Borno,Maiduguri,Monday,Sorghum,2.7 KG,cereals and tubers,1150.0,aggregate
+Borno,Maiduguri,Monday,Yam,2.5 KG,cereals and tubers,1900.0,aggregate
+Borno,Maiduguri,Monday,Eggs,30 pcs,"meat, fish and eggs",6250.0,aggregate
+Borno,Maiduguri,Monday,Fish,KG,"meat, fish and eggs",2750.0,aggregate
+Borno,Maiduguri,Monday,Meat (beef),KG,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Monday,Meat (goat),KG,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Monday,Milk (powder),400 G,milk and dairy,4200.0,aggregate
+Borno,Maiduguri,Monday,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Maiduguri,Monday,Seasoning (maggi cube),400 G,miscellaneous food,1500.0,aggregate
+Borno,Maiduguri,Monday,Sugar,500 G,miscellaneous food,1200.0,aggregate
+Borno,Maiduguri,Monday,Oil (palm),L,oil and fats,3650.0,aggregate
+Borno,Maiduguri,Monday,Oil (vegetable),L,oil and fats,4000.0,aggregate
+Borno,Maiduguri,Monday,Beans (red),2.5 KG,pulses and nuts,2900.0,aggregate
+Borno,Maiduguri,Monday,Beans (white),2.5 KG,pulses and nuts,2200.0,aggregate
+Borno,Maiduguri,Monday,Cowpeas,2.5 KG,pulses and nuts,3500.0,aggregate
+Borno,Maiduguri,Monday,Groundnuts,2.2 KG,pulses and nuts,5000.0,aggregate
+Borno,Maiduguri,Monday,Bananas,1.3 KG,vegetables and fruits,700.0,aggregate
+Borno,Maiduguri,Monday,Onions,0.5 KG,vegetables and fruits,300.0,aggregate
+Borno,Maiduguri,Monday,Oranges,400 G,vegetables and fruits,225.0,aggregate
+Borno,Maiduguri,Monday,Spinach,300 G,vegetables and fruits,150.0,aggregate
+Borno,Maiduguri,Monday,Tomatoes,0.5 KG,vegetables and fruits,100.0,aggregate
+Borno,Maiduguri,Monday,Watermelons,2.1 KG,vegetables and fruits,500.0,aggregate
+Borno,Maiduguri,Tashan Bama,Maize flour,2.1 KG,cereals and tubers,1800.0,aggregate
+Borno,Maiduguri,Tashan Bama,Millet,2.6 KG,cereals and tubers,1166.67,aggregate
+Borno,Maiduguri,Tashan Bama,Rice (local),2.7 KG,cereals and tubers,3500.0,aggregate
+Borno,Maiduguri,Tashan Bama,Sorghum,2.7 KG,cereals and tubers,1133.33,aggregate
+Borno,Maiduguri,Tashan Bama,Yam,2.5 KG,cereals and tubers,1666.67,aggregate
+Borno,Maiduguri,Tashan Bama,Eggs,30 pcs,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Tashan Bama,Fish,KG,"meat, fish and eggs",2000.0,aggregate
+Borno,Maiduguri,Tashan Bama,Meat (beef),KG,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Tashan Bama,Meat (goat),KG,"meat, fish and eggs",6500.0,aggregate
+Borno,Maiduguri,Tashan Bama,Milk (powder),400 G,milk and dairy,4066.67,aggregate
+Borno,Maiduguri,Tashan Bama,Salt,250 G,miscellaneous food,250.0,aggregate
+Borno,Maiduguri,Tashan Bama,Seasoning (maggi cube),400 G,miscellaneous food,1600.0,aggregate
+Borno,Maiduguri,Tashan Bama,Sugar,500 G,miscellaneous food,1200.0,aggregate
+Borno,Maiduguri,Tashan Bama,Oil (palm),L,oil and fats,3600.0,aggregate
+Borno,Maiduguri,Tashan Bama,Oil (vegetable),L,oil and fats,4000.0,aggregate
+Borno,Maiduguri,Tashan Bama,Beans (red),2.5 KG,pulses and nuts,2866.67,aggregate
+Borno,Maiduguri,Tashan Bama,Beans (white),2.5 KG,pulses and nuts,2466.67,aggregate
+Borno,Maiduguri,Tashan Bama,Cowpeas,2.5 KG,pulses and nuts,3566.67,aggregate
+Borno,Maiduguri,Tashan Bama,Groundnuts,2.2 KG,pulses and nuts,5000.0,aggregate
+Borno,Maiduguri,Tashan Bama,Bananas,1.3 KG,vegetables and fruits,566.67,aggregate
+Borno,Maiduguri,Tashan Bama,Onions,0.5 KG,vegetables and fruits,300.0,aggregate
+Borno,Maiduguri,Tashan Bama,Oranges,400 G,vegetables and fruits,266.67,aggregate
+Borno,Maiduguri,Tashan Bama,Spinach,300 G,vegetables and fruits,133.33,aggregate
+Borno,Maiduguri,Tashan Bama,Tomatoes,0.5 KG,vegetables and fruits,100.0,aggregate
+Borno,Maiduguri,Tashan Bama,Watermelons,2.1 KG,vegetables and fruits,466.67,aggregate
+Borno,Mobbar,Damassack (CBM),Maize flour,2.1 KG,cereals and tubers,2000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Millet,2.6 KG,cereals and tubers,1200.0,aggregate
+Borno,Mobbar,Damassack (CBM),Rice (imported),2.8 KG,cereals and tubers,3500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Rice (local),2.7 KG,cereals and tubers,3000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Sorghum,2.7 KG,cereals and tubers,2000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Yam,2.5 KG,cereals and tubers,3500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Eggs,30 pcs,"meat, fish and eggs",6000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Fish,KG,"meat, fish and eggs",3500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Meat (beef),KG,"meat, fish and eggs",1500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Meat (goat),KG,"meat, fish and eggs",1000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Salt,250 G,miscellaneous food,300.0,aggregate
+Borno,Mobbar,Damassack (CBM),Seasoning (maggi cube),400 G,miscellaneous food,1500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Sugar,500 G,miscellaneous food,920.0,aggregate
+Borno,Mobbar,Damassack (CBM),Oil (palm),L,oil and fats,2000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Oil (vegetable),L,oil and fats,2000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Beans (red),2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Beans (white),2.5 KG,pulses and nuts,2300.0,aggregate
+Borno,Mobbar,Damassack (CBM),Cowpeas,2.5 KG,pulses and nuts,2500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Groundnuts,2.2 KG,pulses and nuts,3500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Bananas,1.3 KG,vegetables and fruits,1000.0,aggregate
+Borno,Mobbar,Damassack (CBM),Onions,0.5 KG,vegetables and fruits,500.0,aggregate
+Borno,Mobbar,Damassack (CBM),Oranges,400 G,vegetables and fruits,400.0,aggregate
+Borno,Mobbar,Damassack (CBM),Spinach,300 G,vegetables and fruits,200.0,aggregate
+Borno,Mobbar,Damassack (CBM),Watermelons,2.1 KG,vegetables and fruits,1200.0,aggregate
+Yobe,Damaturu,Bayantasha,Maize flour,2.1 KG,cereals and tubers,2000.0,aggregate
+Yobe,Damaturu,Bayantasha,Millet,2.6 KG,cereals and tubers,900.0,aggregate
+Yobe,Damaturu,Bayantasha,Rice (imported),2.8 KG,cereals and tubers,4800.0,aggregate
+Yobe,Damaturu,Bayantasha,Rice (local),2.7 KG,cereals and tubers,2800.0,aggregate
+Yobe,Damaturu,Bayantasha,Sorghum,2.7 KG,cereals and tubers,1150.0,aggregate
+Yobe,Damaturu,Bayantasha,Yam,2.5 KG,cereals and tubers,4000.0,aggregate
+Yobe,Damaturu,Bayantasha,Eggs,30 pcs,"meat, fish and eggs",5700.0,aggregate
+Yobe,Damaturu,Bayantasha,Fish,KG,"meat, fish and eggs",1550.0,aggregate
+Yobe,Damaturu,Bayantasha,Meat (beef),KG,"meat, fish and eggs",4500.0,aggregate
+Yobe,Damaturu,Bayantasha,Meat (goat),KG,"meat, fish and eggs",3500.0,aggregate
+Yobe,Damaturu,Bayantasha,Milk (powder),400 G,milk and dairy,3500.0,aggregate
+Yobe,Damaturu,Bayantasha,Salt,250 G,miscellaneous food,150.0,aggregate
+Yobe,Damaturu,Bayantasha,Seasoning (maggi cube),400 G,miscellaneous food,1700.0,aggregate
+Yobe,Damaturu,Bayantasha,Sugar,500 G,miscellaneous food,930.0,aggregate
+Yobe,Damaturu,Bayantasha,Oil (palm),L,oil and fats,3125.0,aggregate
+Yobe,Damaturu,Bayantasha,Oil (vegetable),L,oil and fats,2000.0,aggregate
+Yobe,Damaturu,Bayantasha,Beans (red),2.5 KG,pulses and nuts,2950.0,aggregate
+Yobe,Damaturu,Bayantasha,Beans (white),2.5 KG,pulses and nuts,2400.0,aggregate
+Yobe,Damaturu,Bayantasha,Cowpeas,2.5 KG,pulses and nuts,2500.0,aggregate
+Yobe,Damaturu,Bayantasha,Groundnuts,2.2 KG,pulses and nuts,3800.0,aggregate
+Yobe,Damaturu,Bayantasha,Bananas,1.3 KG,vegetables and fruits,850.0,aggregate
+Yobe,Damaturu,Bayantasha,Onions,0.5 KG,vegetables and fruits,500.0,aggregate
+Yobe,Damaturu,Bayantasha,Oranges,400 G,vegetables and fruits,400.0,aggregate
+Yobe,Damaturu,Bayantasha,Spinach,300 G,vegetables and fruits,100.0,aggregate
+Yobe,Damaturu,Bayantasha,Tomatoes,0.5 KG,vegetables and fruits,100.0,aggregate
+Yobe,Damaturu,Bayantasha,Watermelons,2.1 KG,vegetables and fruits,900.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Maize flour,2.1 KG,cereals and tubers,1600.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Millet,2.6 KG,cereals and tubers,1000.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Rice (imported),2.8 KG,cereals and tubers,3800.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Rice (local),2.7 KG,cereals and tubers,3000.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Sorghum,2.7 KG,cereals and tubers,850.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Yam,2.5 KG,cereals and tubers,2000.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Eggs,30 pcs,"meat, fish and eggs",5700.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Fish,KG,"meat, fish and eggs",2250.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Meat (beef),KG,"meat, fish and eggs",6000.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Meat (goat),KG,"meat, fish and eggs",6300.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Milk (powder),400 G,milk and dairy,4000.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Salt,250 G,miscellaneous food,250.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Seasoning (maggi cube),400 G,miscellaneous food,1575.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Sugar,500 G,miscellaneous food,900.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Oil (palm),L,oil and fats,1750.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Oil (vegetable),L,oil and fats,1906.25,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Beans (red),2.5 KG,pulses and nuts,3500.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Beans (white),2.5 KG,pulses and nuts,3150.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Cowpeas,2.5 KG,pulses and nuts,2300.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Groundnuts,2.2 KG,pulses and nuts,3650.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Bananas,1.3 KG,vegetables and fruits,600.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Onions,0.5 KG,vegetables and fruits,1200.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Oranges,400 G,vegetables and fruits,250.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Spinach,300 G,vegetables and fruits,300.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Tomatoes,0.5 KG,vegetables and fruits,150.0,aggregate
+Yobe,Gujba,Gujba (Buni Yadi),Watermelons,2.1 KG,vegetables and fruits,750.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Maize flour,2.1 KG,cereals and tubers,1550.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Millet,2.6 KG,cereals and tubers,900.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Rice (imported),2.8 KG,cereals and tubers,4300.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Rice (local),2.7 KG,cereals and tubers,2900.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Sorghum,2.7 KG,cereals and tubers,900.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Yam,2.5 KG,cereals and tubers,1900.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Eggs,30 pcs,"meat, fish and eggs",6000.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Fish,KG,"meat, fish and eggs",1500.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Meat (beef),KG,"meat, fish and eggs",4500.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Meat (goat),KG,"meat, fish and eggs",5000.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Milk (powder),400 G,milk and dairy,5000.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Salt,250 G,miscellaneous food,140.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Seasoning (maggi cube),400 G,miscellaneous food,1600.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Sugar,500 G,miscellaneous food,900.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Oil (palm),L,oil and fats,3000.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Oil (vegetable),L,oil and fats,3200.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Beans (red),2.5 KG,pulses and nuts,2200.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Beans (white),2.5 KG,pulses and nuts,2500.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Cowpeas,2.5 KG,pulses and nuts,1500.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Groundnuts,2.2 KG,pulses and nuts,2800.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Bananas,1.3 KG,vegetables and fruits,1000.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Onions,0.5 KG,vegetables and fruits,250.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Oranges,400 G,vegetables and fruits,300.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Spinach,300 G,vegetables and fruits,60.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Tomatoes,0.5 KG,vegetables and fruits,200.0,aggregate
+Yobe,Karasuwa,Bade (Gashua),Watermelons,2.1 KG,vegetables and fruits,800.0,aggregate

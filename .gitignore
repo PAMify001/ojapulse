@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+data/wfp_food_prices_nga.csv
+artifacts/_tmp_*.joblib
+.DS_Store

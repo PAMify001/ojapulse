@@ -1,0 +1,399 @@
+{
+  "project": "OjaPulse \u2014 Nigeria's Festive Food Price Forecaster",
+  "data_source": "World Food Programme (WFP) Nigeria Food Prices via HDX",
+  "data_url": "https://data.humdata.org/dataset/wfp-food-prices-for-nigeria",
+  "audit": {
+    "raw_rows": 91216,
+    "raw_columns": [
+      "date",
+      "admin1",
+      "admin2",
+      "market",
+      "market_id",
+      "latitude",
+      "longitude",
+      "category",
+      "commodity",
+      "commodity_id",
+      "unit",
+      "priceflag",
+      "pricetype",
+      "currency",
+      "price",
+      "usdprice"
+    ],
+    "null_count": 0,
+    "non_positive_prices": 0,
+    "duplicate_keys": 0,
+    "date_min": "2002-01-15",
+    "date_max": "2026-11-15",
+    "total_states": 14,
+    "total_markets": 68,
+    "total_commodities": 43,
+    "price_types": {
+      "Retail": 69734,
+      "Wholesale": 21482
+    },
+    "price_flags": {
+      "actual": 51892,
+      "aggregate": 38107,
+      "actual,aggregate": 1217
+    },
+    "rows_dropped_unit_mismatch": 0,
+    "retail_rows_kept": 69734,
+    "states_2026": [
+      "Borno",
+      "Yobe"
+    ],
+    "states_all_retail": [
+      "Abia",
+      "Adamawa",
+      "Borno",
+      "Gombe",
+      "Jigawa",
+      "Kaduna",
+      "Kano",
+      "Katsina",
+      "Kebbi",
+      "Lagos",
+      "Oyo",
+      "Sokoto",
+      "Yobe",
+      "Zamfara"
+    ],
+    "markets_2026_nov": 14,
+    "commodities_2026_nov": 27
+  },
+  "split_info": {
+    "train_rows": 13962,
+    "train_period": "2014-08 to 2024-12",
+    "val_rows": 615,
+    "val_period": "2025-01 to 2025-12",
+    "test_rows": 550,
+    "test_period": "2026-01 to 2026-11",
+    "target_definition": "log(price_t / price_{t-1}) \u2014 MoM log return (handles non-stationary inflation)",
+    "train_clip_quantiles": [
+      -0.6931,
+      0.6871
+    ]
+  },
+  "champion_model": "Huber Robust Linear",
+  "model_comparison": [
+    {
+      "model": "Naive (Last Month)",
+      "train_time_s": 0.0,
+      "infer_ms_per_1k": 0.05,
+      "size_mb": 0.0,
+      "val": {
+        "mae_ngn": 157.3,
+        "rmse_ngn": 291.77,
+        "mape_pct": 11.4,
+        "mdape_pct": 5.03,
+        "wape_pct": 6.59,
+        "r2_price": 0.9759,
+        "r2_log_ret": -0.0139,
+        "dir_acc_pct": 0.0
+      },
+      "test": {
+        "mae_ngn": 186.83,
+        "rmse_ngn": 453.99,
+        "mape_pct": 9.47,
+        "mdape_pct": 4.6,
+        "wape_pct": 7.8,
+        "r2_price": 0.944,
+        "r2_log_ret": -0.0062,
+        "dir_acc_pct": 0.0
+      },
+      "test_ci": {
+        "mae_ci_low": 151.6,
+        "mae_ci_high": 221.62,
+        "mape_ci_low": 7.82,
+        "mape_ci_high": 11.54
+      }
+    },
+    {
+      "model": "Seasonal Naive (Train Prior)",
+      "train_time_s": 0.0,
+      "infer_ms_per_1k": 0.05,
+      "size_mb": 0.0,
+      "val": {
+        "mae_ngn": 170.18,
+        "rmse_ngn": 302.75,
+        "mape_pct": 11.84,
+        "mdape_pct": 5.59,
+        "wape_pct": 7.13,
+        "r2_price": 0.9741,
+        "r2_log_ret": -0.0115,
+        "dir_acc_pct": 30.81
+      },
+      "test": {
+        "mae_ngn": 190.2,
+        "rmse_ngn": 457.12,
+        "mape_pct": 9.68,
+        "mdape_pct": 5.05,
+        "wape_pct": 7.94,
+        "r2_price": 0.9432,
+        "r2_log_ret": -0.0128,
+        "dir_acc_pct": 39.48
+      },
+      "test_ci": {
+        "mae_ci_low": 155.48,
+        "mae_ci_high": 224.63,
+        "mape_ci_low": 8.02,
+        "mape_ci_high": 11.8
+      }
+    },
+    {
+      "model": "Ridge Regression",
+      "train_time_s": 0.27,
+      "infer_ms_per_1k": 32.83,
+      "size_mb": 0.004,
+      "val": {
+        "mae_ngn": 177.22,
+        "rmse_ngn": 305.76,
+        "mape_pct": 12.18,
+        "mdape_pct": 5.96,
+        "wape_pct": 7.43,
+        "r2_price": 0.9736,
+        "r2_log_ret": 0.0045,
+        "dir_acc_pct": 53.88
+      },
+      "test": {
+        "mae_ngn": 212.58,
+        "rmse_ngn": 460.76,
+        "mape_pct": 10.57,
+        "mdape_pct": 6.38,
+        "wape_pct": 8.87,
+        "r2_price": 0.9423,
+        "r2_log_ret": 0.0786,
+        "dir_acc_pct": 61.31
+      },
+      "test_ci": {
+        "mae_ci_low": 179.15,
+        "mae_ci_high": 245.47,
+        "mape_ci_low": 9.0,
+        "mape_ci_high": 12.58
+      }
+    },
+    {
+      "model": "Huber Robust Linear",
+      "train_time_s": 3.13,
+      "infer_ms_per_1k": 36.03,
+      "size_mb": 0.006,
+      "val": {
+        "mae_ngn": 167.23,
+        "rmse_ngn": 298.99,
+        "mape_pct": 11.67,
+        "mdape_pct": 5.44,
+        "wape_pct": 7.01,
+        "r2_price": 0.9747,
+        "r2_log_ret": 0.0039,
+        "dir_acc_pct": 56.52
+      },
+      "test": {
+        "mae_ngn": 197.0,
+        "rmse_ngn": 461.24,
+        "mape_pct": 9.95,
+        "mdape_pct": 5.23,
+        "wape_pct": 8.22,
+        "r2_price": 0.9422,
+        "r2_log_ret": -0.0062,
+        "dir_acc_pct": 56.15
+      },
+      "test_ci": {
+        "mae_ci_low": 162.85,
+        "mae_ci_high": 231.49,
+        "mape_ci_low": 8.29,
+        "mape_ci_high": 12.08
+      }
+    },
+    {
+      "model": "Random Forest",
+      "train_time_s": 5.8,
+      "infer_ms_per_1k": 280.7,
+      "size_mb": 0.662,
+      "val": {
+        "mae_ngn": 182.25,
+        "rmse_ngn": 309.18,
+        "mape_pct": 12.51,
+        "mdape_pct": 6.56,
+        "wape_pct": 7.64,
+        "r2_price": 0.973,
+        "r2_log_ret": -0.0118,
+        "dir_acc_pct": 50.66
+      },
+      "test": {
+        "mae_ngn": 198.15,
+        "rmse_ngn": 444.97,
+        "mape_pct": 9.82,
+        "mdape_pct": 5.43,
+        "wape_pct": 8.27,
+        "r2_price": 0.9462,
+        "r2_log_ret": 0.0754,
+        "dir_acc_pct": 55.16
+      },
+      "test_ci": {
+        "mae_ci_low": 165.22,
+        "mae_ci_high": 231.32,
+        "mape_ci_low": 8.33,
+        "mape_ci_high": 11.6
+      }
+    },
+    {
+      "model": "HistGradientBoosting (MSE)",
+      "train_time_s": 2.11,
+      "infer_ms_per_1k": 77.4,
+      "size_mb": 0.202,
+      "val": {
+        "mae_ngn": 229.36,
+        "rmse_ngn": 359.46,
+        "mape_pct": 15.11,
+        "mdape_pct": 8.76,
+        "wape_pct": 9.61,
+        "r2_price": 0.9635,
+        "r2_log_ret": -0.1652,
+        "dir_acc_pct": 44.61
+      },
+      "test": {
+        "mae_ngn": 221.04,
+        "rmse_ngn": 466.65,
+        "mape_pct": 10.59,
+        "mdape_pct": 6.42,
+        "wape_pct": 9.22,
+        "r2_price": 0.9408,
+        "r2_log_ret": 0.0111,
+        "dir_acc_pct": 52.38
+      },
+      "test_ci": {
+        "mae_ci_low": 187.48,
+        "mae_ci_high": 256.49,
+        "mape_ci_low": 9.15,
+        "mape_ci_high": 12.19
+      }
+    },
+    {
+      "model": "HistGradientBoosting (MAE)",
+      "train_time_s": 4.54,
+      "infer_ms_per_1k": 80.97,
+      "size_mb": 0.22,
+      "val": {
+        "mae_ngn": 179.0,
+        "rmse_ngn": 309.67,
+        "mape_pct": 12.32,
+        "mdape_pct": 6.12,
+        "wape_pct": 7.5,
+        "r2_price": 0.9729,
+        "r2_log_ret": -0.0213,
+        "dir_acc_pct": 46.31
+      },
+      "test": {
+        "mae_ngn": 190.82,
+        "rmse_ngn": 453.75,
+        "mape_pct": 9.62,
+        "mdape_pct": 4.87,
+        "wape_pct": 7.96,
+        "r2_price": 0.944,
+        "r2_log_ret": 0.0285,
+        "dir_acc_pct": 56.15
+      },
+      "test_ci": {
+        "mae_ci_low": 156.74,
+        "mae_ci_high": 225.26,
+        "mape_ci_low": 7.97,
+        "mape_ci_high": 11.72
+      }
+    }
+  ],
+  "cv_5fold_timeseries": [
+    {
+      "fold": 1,
+      "val_start": "2018-05",
+      "val_end": "2019-11",
+      "mape_pct": 8.88,
+      "mae_ngn": 27.44
+    },
+    {
+      "fold": 2,
+      "val_start": "2019-11",
+      "val_end": "2020-11",
+      "mape_pct": 8.33,
+      "mae_ngn": 29.63
+    },
+    {
+      "fold": 3,
+      "val_start": "2020-11",
+      "val_end": "2021-09",
+      "mape_pct": 7.46,
+      "mae_ngn": 34.07
+    },
+    {
+      "fold": 4,
+      "val_start": "2021-09",
+      "val_end": "2022-07",
+      "mape_pct": 7.48,
+      "mae_ngn": 68.73
+    },
+    {
+      "fold": 5,
+      "val_start": "2022-07",
+      "val_end": "2024-12",
+      "mape_pct": 8.07,
+      "mae_ngn": 92.67
+    }
+  ],
+  "interval_calibration": {
+    "target_coverage_pct": 80.0,
+    "val_raw_coverage_pct": 69.43,
+    "cqr_adjustment_log": 0.0256,
+    "test_calibrated_coverage_pct": 80.73
+  },
+  "forecast_summary": {
+    "latest_observed_date": "2026-11-15",
+    "active_dec_2026_series": 50,
+    "dec_2026_median_shift_pct": 1.14,
+    "dec_2026_buy_early_count": 9,
+    "top_predicted_increases": [
+      {
+        "admin1": "Yobe",
+        "commodity": "Oil (vegetable)",
+        "unit": "L",
+        "nov_2026_price": 2000.0,
+        "pred_price": 2146.23865127785,
+        "change_vs_nov_pct": 7.311932563892487
+      },
+      {
+        "admin1": "Yobe",
+        "commodity": "Sugar",
+        "unit": "500 G",
+        "nov_2026_price": 900.0,
+        "pred_price": 963.9036438888556,
+        "change_vs_nov_pct": 7.100404876539512
+      },
+      {
+        "admin1": "Borno",
+        "commodity": "Sugar",
+        "unit": "500 G",
+        "nov_2026_price": 1150.0,
+        "pred_price": 1220.2242312786218,
+        "change_vs_nov_pct": 6.106454893793201
+      },
+      {
+        "admin1": "Borno",
+        "commodity": "Oil (vegetable)",
+        "unit": "L",
+        "nov_2026_price": 3687.5,
+        "pred_price": 3904.915201321983,
+        "change_vs_nov_pct": 5.896005459579201
+      },
+      {
+        "admin1": "Yobe",
+        "commodity": "Onions",
+        "unit": "0.5 KG",
+        "nov_2026_price": 500.0,
+        "pred_price": 522.7147166892053,
+        "change_vs_nov_pct": 4.542943337841043
+      }
+    ]
+  },
+  "pipeline_runtime_s": 68.94
+}
