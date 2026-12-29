@@ -2,7 +2,9 @@
 
 **Smart food-price foresight for Nigerian markets.**
 
-OjaPulse turns **91,216 real World Food Programme (WFP) market records** (`2002-01` to `2026-11`) into probabilistic **December 2026 – February 2027** retail food price forecasts, calibrated **80% uncertainty ranges (P10–P90)**, and an interactive **Festive Basket Budgeter** — helping families, caterers, and market vendors spot likely price spikes early and shop smarter.
+[![Live Demo](https://img.shields.io/badge/Live%20App-ojapulse.streamlit.app-0B6E4F?style=for-the-badge)](https://ojapulse.streamlit.app/)
+
+OjaPulse turns **91,216 real World Food Programme (WFP) market records** (`2002-01` to `2026-11`) plus **18 months of official NBS *Selected Food Price Watch* snapshots** into probabilistic **December 2026 – February 2027** retail food price forecasts, calibrated **80% uncertainty ranges (P10–P90)**, regional benchmarks across **all 6 geopolitical zones**, and an interactive **Festive Basket Budgeter** — helping families, caterers, and market vendors spot likely price spikes early and shop smarter.
 
 ---
 
