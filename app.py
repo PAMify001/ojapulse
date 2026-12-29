@@ -313,7 +313,27 @@ def load_artifacts() -> dict:
         "slice_month": pd.read_csv(ARTIFACTS_DIR / "slice_error_month.csv"),
         "test_preds": pd.read_csv(ARTIFACTS_DIR / "test_predictions_2026.csv", parse_dates=["date"]),
         "latest_mkt": pd.read_csv(ARTIFACTS_DIR / "latest_market_snapshot.csv"),
+        "nbs_nat": (
+            pd.read_csv(ARTIFACTS_DIR / "nbs_national_monthly.csv", parse_dates=["date"])
+            if (ARTIFACTS_DIR / "nbs_national_monthly.csv").exists()
+            else pd.DataFrame()
+        ),
+        "nbs_zone": (
+            pd.read_csv(ARTIFACTS_DIR / "nbs_zonal_monthly.csv", parse_dates=["date"])
+            if (ARTIFACTS_DIR / "nbs_zonal_monthly.csv").exists()
+            else pd.DataFrame()
+        ),
     }
+
+
+ZONE_STATES_HINT = {
+    "South West": "Lagos, Oyo, Ogun, Osun, Ondo, Ekiti",
+    "South East": "Enugu, Anambra, Abia, Imo, Ebonyi",
+    "South South": "Rivers, Delta, Edo, Akwa Ibom, Cross River, Bayelsa",
+    "North Central": "FCT Abuja, Kwara, Benue, Kogi, Niger, Nasarawa, Plateau",
+    "North West": "Kano, Kaduna, Katsina, Sokoto, Kebbi, Zamfara, Jigawa",
+    "North East": "Borno, Yobe, Adamawa, Bauchi, Gombe, Taraba",
+}
 
 
 def naira(val: float) -> str:
@@ -373,6 +393,9 @@ slice_state = data["slice_state"]
 slice_month = data["slice_month"]
 test_preds = data["test_preds"]
 latest_mkt = data["latest_mkt"]
+nbs_nat = data["nbs_nat"]
+nbs_zone = data["nbs_zone"]
+has_nbs = not nbs_nat.empty and not nbs_zone.empty
 
 audit = summary["audit"]
 champ_name = summary["champion_model"]
@@ -387,10 +410,11 @@ with st.sidebar:
     st.divider()
     st.markdown("**Data Coverage**")
     st.markdown(
-        f"- **Live forecasts (Dec 2026–Feb 2027):** {len(audit['states_2026'])} states ({', '.join(audit['states_2026'])}) · {audit['markets_2026_nov']} active markets\n"
-        f"- **Historical seasonality (2014–2026):** {len(audit['states_all_retail'])} Nigerian states\n"
-        f"- **Latest market update:** {f_sum['latest_observed_date']}\n"
-        f"- **Source:** [WFP Nigeria Food Prices (HDX)]({summary['data_url']})"
+        f"- **Live ML forecasts (Dec 2026–Feb 2027):** {len(audit['states_2026'])} states ({', '.join(audit['states_2026'])}) · {audit['markets_2026_nov']} active WFP markets\n"
+        f"- **Regional snapshot (NBS, May 2026):** All **6 geopolitical zones** (36 states + FCT summary · 42 items)\n"
+        f"- **Historical seasonality (2014–2026):** {len(audit['states_all_retail'])} Nigerian states (WFP)\n"
+        f"- **Latest WFP update:** {f_sum['latest_observed_date']}\n"
+        f"- **Sources:** [WFP Nigeria (HDX)]({summary['data_url']}) · NBS *Selected Food Price Watch*"
     )
     st.divider()
     st.markdown("**Forecast Accuracy**")
@@ -433,10 +457,10 @@ st.markdown(
             and budget your household basket with calibrated <b>December 2026 – February 2027</b> forecast ranges.
         </p>
         <div class="hero-stats">
-            <div class="hero-stat"><b>{f_sum['active_dec_2026_series']}</b> live state-staple forecasts ({', '.join(audit['states_2026'])})</div>
-            <div class="hero-stat"><b>{f_sum['dec_2026_buy_early_count']}</b> staples flagged <b>Buy Early</b> (≥ +3%)</div>
-            <div class="hero-stat"><b>{f_sum['dec_2026_median_shift_pct']:+.1f}%</b> median Dec shift</div>
-            <div class="hero-stat"><b>{len(audit['states_all_retail'])}</b> states in historical seasonality</div>
+            <div class="hero-stat"><b>{f_sum['active_dec_2026_series']}</b> live WFP forecasts ({', '.join(audit['states_2026'])})</div>
+            <div class="hero-stat"><b>{f_sum['dec_2026_buy_early_count']}</b> staples flagged <b>Buy Early</b></div>
+            <div class="hero-stat"><b>6 zones</b> · 42 NBS items (36 states + FCT)</div>
+            <div class="hero-stat"><b>{len(audit['states_all_retail'])}</b> states in seasonality history</div>
         </div>
     </div>
     """,
@@ -444,8 +468,8 @@ st.markdown(
 )
 
 # Mobile-friendly concise tabs
-tab_forecast, tab_basket, tab_seasonal, tab_ml = st.tabs(
-    ["Forecast", "Basket Budget", "Seasonality", "Model Lab"]
+tab_forecast, tab_basket, tab_regions, tab_seasonal, tab_ml = st.tabs(
+    ["Forecast", "Basket Budget", "Nigeria Regions", "Seasonality", "Model Lab"]
 )
 
 # ==============================================================================
@@ -692,8 +716,8 @@ with tab_forecast:
         )
 
     st.caption(
-        "Note on coverage: Live Nov→Dec 2026 forecasts cover **Borno and Yobe**, the two states with active late-2026 WFP market reporting. "
-        "Switch to the **Seasonality** tab to compare historical December shifts across **14 Nigerian states** including Lagos, Kano, Oyo, Kaduna, and Abia."
+        "Live Nov→Dec 2026 forecasts cover **Borno and Yobe** (active late-2026 WFP feed). "
+        "See **Nigeria Regions** for all **6 geopolitical zones (36 states + FCT)** via NBS, and **Seasonality** for 14-state historical December shifts."
     )
 
 
@@ -838,7 +862,153 @@ with tab_basket:
 
 
 # ==============================================================================
-# TAB 3: SEASONALITY (14 NIGERIAN STATES + PETROL DRIVER)
+# TAB 3: NIGERIA REGIONS (NBS 6-ZONE & NATIONAL SNAPSHOT)
+# ==============================================================================
+with tab_regions:
+    st.markdown("### All 6 Nigerian Geopolitical Zones — Official NBS Benchmark")
+    if not has_nbs:
+        st.info("NBS regional dataset not found. Run `python src/fetch_nbs_zones.py` to populate it.")
+    else:
+        nbs_latest_dt = nbs_nat["date"].max()
+        nbs_latest_lbl = nbs_latest_dt.strftime("%B %Y")
+        st.markdown(
+            f"<div class='info-strip'>Source: <b>NBS Selected Food Price Watch</b> (via public mirror) covering <b>all 36 states + FCT</b> grouped into 6 geopolitical zones. "
+            f"Latest available NBS mirror release: <b>{nbs_latest_lbl}</b> ({nbs_nat['date'].nunique()} monthly snapshots, Nov 2024–{nbs_latest_dt.strftime('%b %Y')}). "
+            f"Kept separate from live Nov→Dec 2026 WFP forecasts for strict data freshness honesty.</div>",
+            unsafe_allow_html=True,
+        )
+
+        nat_latest = nbs_nat[nbs_nat["date"] == nbs_latest_dt].copy()
+        zone_latest = nbs_zone[nbs_zone["date"] == nbs_latest_dt].copy()
+        zone_opts = sorted(zone_latest["zone"].unique().tolist())
+        item_opts = sorted(nat_latest["item"].unique().tolist())
+        default_item_idx = item_opts.index("Beans Brown") if "Beans Brown" in item_opts else (item_opts.index("Beef Boneless") if "Beef Boneless" in item_opts else 0)
+
+        rc1, rc2 = st.columns([1.2, 1.8])
+        with rc1:
+            sel_zone = st.selectbox("Your geopolitical zone", zone_opts, index=zone_opts.index("South West") if "South West" in zone_opts else 0)
+        with rc2:
+            sel_nbs_item = st.selectbox("Food item (42 NBS staples)", item_opts, index=default_item_idx)
+        st.caption(f"**{sel_zone} states:** {ZONE_STATES_HINT.get(sel_zone, '')}")
+
+        it_nat = nat_latest[nat_latest["item"] == sel_nbs_item].iloc[0]
+        it_zones = zone_latest[zone_latest["item"] == sel_nbs_item].sort_values("price")
+        it_sel_z = it_zones[it_zones["zone"] == sel_zone]
+        nat_p = float(it_nat["national_price"])
+        z_p = float(it_sel_z["price"].iloc[0]) if not it_sel_z.empty else float("nan")
+        z_diff_pct = (z_p / nat_p - 1.0) * 100.0 if np.isfinite(z_p) and nat_p > 0 else 0.0
+        mom_v = it_nat["mom_pct"]
+        yoy_v = it_nat["yoy_pct"]
+
+        rk1, rk2, rk3, rk4 = st.columns(4)
+        with rk1:
+            yoy_txt = f"{yoy_v:+.1f}% YoY" if pd.notna(yoy_v) else "National average"
+            mom_txt = f"{mom_v:+.1f}% MoM · " if pd.notna(mom_v) else ""
+            st.markdown(kpi_card(f"National Avg ({nbs_latest_dt.strftime('%b %Y')})", naira(nat_p), f"<span style='color:{SLATE};'>{mom_txt}{yoy_txt}</span>"), unsafe_allow_html=True)
+        with rk2:
+            dc = CRIMSON if z_diff_pct >= 5 else (EMERALD if z_diff_pct <= -5 else AMBER)
+            st.markdown(
+                kpi_card(
+                    f"{sel_zone} Avg",
+                    naira(z_p) if np.isfinite(z_p) else "N/A",
+                    f"<span style='color:{dc};'>{z_diff_pct:+.1f}% vs national avg</span>",
+                    variant="gold",
+                ),
+                unsafe_allow_html=True,
+            )
+        with rk3:
+            st.markdown(kpi_card("Priciest State (NBS)", str(it_nat["highest_state"] or "—"), f"<span style='color:{CRIMSON};'>Highest reported</span>", variant="alert"), unsafe_allow_html=True)
+        with rk4:
+            st.markdown(kpi_card("Cheapest State (NBS)", str(it_nat["lowest_state"] or "—"), f"<span style='color:{EMERALD};'>Lowest reported</span>"), unsafe_allow_html=True)
+
+        rg1, rg2 = st.columns([1.05, 1.15])
+        with rg1:
+            if not it_zones.empty:
+                z_colors = [GOLD if z == sel_zone else (EMERALD if i == 0 else (CRIMSON if i == len(it_zones) - 1 else "#6B8F80")) for i, z in enumerate(it_zones["zone"])]
+                fig_z = go.Figure(
+                    go.Bar(
+                        x=it_zones["price"],
+                        y=it_zones["zone"],
+                        orientation="h",
+                        marker_color=z_colors,
+                        text=[f"₦{v:,.0f}" for v in it_zones["price"]],
+                        textposition="outside",
+                        cliponaxis=False,
+                    )
+                )
+                fig_z.add_vline(x=nat_p, line_dash="dash", line_color=PINE, line_width=1.8, annotation_text="National Avg", annotation_position="top")
+                fig_z.update_layout(
+                    title=f"Price by Zone — {sel_nbs_item} ({nbs_latest_lbl})",
+                    xaxis_title="Average Retail Price (₦)",
+                    yaxis_title="",
+                )
+                st.plotly_chart(style_plotly(fig_z, height=360), width="stretch")
+
+        with rg2:
+            item_key_sel = str(it_nat["item_key"])
+            tr_nat = nbs_nat[nbs_nat["item_key"] == item_key_sel].sort_values("date")
+            tr_zone = nbs_zone[(nbs_zone["item_key"] == item_key_sel) & (nbs_zone["zone"] == sel_zone)].sort_values("date")
+            fig_tr = go.Figure()
+            if not tr_nat.empty:
+                fig_tr.add_trace(
+                    go.Scatter(
+                        x=tr_nat["date"],
+                        y=tr_nat["national_price"],
+                        mode="lines+markers",
+                        name="National Avg",
+                        line=dict(color=PINE, width=2.4),
+                        hovertemplate="%{x|%b %Y}: ₦%{y:,.0f}<extra></extra>",
+                    )
+                )
+            if not tr_zone.empty:
+                fig_tr.add_trace(
+                    go.Scatter(
+                        x=tr_zone["date"],
+                        y=tr_zone["price"],
+                        mode="lines+markers",
+                        name=f"{sel_zone}",
+                        line=dict(color=GOLD, width=2.6, dash="dash"),
+                        hovertemplate="%{x|%b %Y}: ₦%{y:,.0f}<extra></extra>",
+                    )
+                )
+            fig_tr.update_layout(
+                title=f"NBS Price Trend — {sel_nbs_item}",
+                yaxis_title="Average Price (₦)",
+                xaxis_title="",
+                legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+            )
+            st.plotly_chart(style_plotly(fig_tr, height=360), width="stretch")
+
+        st.markdown(f"#### All {len(nat_latest)} NBS Staples — {sel_zone} vs. National ({nbs_latest_lbl})")
+        z_tbl = nat_latest[["item", "item_key", "national_price", "mom_pct", "yoy_pct", "highest_state", "lowest_state"]].merge(
+            zone_latest[zone_latest["zone"] == sel_zone][["item_key", "price"]].rename(columns={"price": "zone_price"}),
+            on="item_key",
+            how="left",
+        )
+        z_tbl["vs_nat_pct"] = (z_tbl["zone_price"] / z_tbl["national_price"] - 1.0) * 100.0
+        tbl_show = pd.DataFrame(
+            {
+                "Food Item": z_tbl["item"],
+                f"{sel_zone} (₦)": z_tbl["zone_price"].round(0),
+                "National Avg (₦)": z_tbl["national_price"].round(0),
+                "vs National (%)": z_tbl["vs_nat_pct"].round(1),
+                "MoM (%)": z_tbl["mom_pct"].round(1),
+                "YoY (%)": z_tbl["yoy_pct"].round(1),
+                "Highest State": z_tbl["highest_state"],
+                "Lowest State": z_tbl["lowest_state"],
+            }
+        ).sort_values("Food Item")
+        st.dataframe(tbl_show, hide_index=True, width="stretch")
+        st.download_button(
+            f"Download {sel_zone} NBS Price Table (CSV)",
+            data=tbl_show.to_csv(index=False).encode("utf-8"),
+            file_name=f"ojapulse_nbs_{sel_zone.lower().replace(' ', '_')}_{nbs_latest_dt.strftime('%Y_%m')}.csv",
+            mime="text/csv",
+        )
+
+
+# ==============================================================================
+# TAB 4: SEASONALITY (14 NIGERIAN STATES + PETROL DRIVER)
 # ==============================================================================
 with tab_seasonal:
     st.markdown("### Seasonal Food Price Patterns Across Nigeria")
@@ -1068,7 +1238,7 @@ st.markdown(
     f"""
     <div class="app-footer">
         <div><b>OjaPulse</b> · Open food-price intelligence for Nigerian markets</div>
-        <div>Data: <a href="{summary['data_url']}" target="_blank">WFP Nigeria Food Prices (HDX)</a> · Updated {f_sum['latest_observed_date']} · Probabilistic estimates, not financial advice</div>
+        <div>Data: <a href="{summary['data_url']}" target="_blank">WFP Nigeria (HDX)</a> · NBS <i>Selected Food Price Watch</i> · Probabilistic estimates, not financial advice</div>
     </div>
     """,
     unsafe_allow_html=True,

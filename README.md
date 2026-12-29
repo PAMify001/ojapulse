@@ -9,6 +9,7 @@ OjaPulse turns **91,216 real World Food Programme (WFP) market records** (`2002-
 ## Key Features
 - **Price Forecasts (Dec 2026 – Feb 2027):** Interactive state & staple fan charts with likely price ranges, plain-English buying signals (*Buy Early*, *Normal Shift*, *Wait / Flexible*), historical December track records, and cheapest-vs-priciest local market spreads.
 - **Basket Budgeter:** Household presets (*Small*, *Family*, *Hosting*) with custom quantities, **Buy-Now vs. Projected Dec totals**, **P90 safe budget buffer**, estimated early-buy savings, and downloadable CSV shopping lists.
+- **Nigeria Regions (All 6 Geopolitical Zones · NBS):** Compare **42 everyday staples** (incl. Garri, Bread, Plantain, Brown Beans, Beef, Catfish, Crayfish, Eggs, Yam) across **South West, South East, South South, North Central, North West, and North East**, with official NBS highest/lowest states, 18-month trends (`Nov 2024 – May 2026`), and downloadable CSV tables.
 - **Seasonality Lab (14 States):** Inflation-adjusted monthly seasonality heatmap showing harvest dips and December spikes across 14 Nigerian states (including Lagos, Kano, Oyo, Kaduna, Abia, Borno, Yobe, Adamawa, Katsina, Kebbi, Gombe, Jigawa, Zamfara, and Sokoto), plus Petrol vs. Local Rice co-movement since 2018.
 - **Model Lab:** Transparent side-by-side benchmarks with 95% bootstrap confidence intervals, actual vs. predicted diagnostics, permutation feature importance, 5-fold expanding time-series cross-validation, and error breakdowns by item, state, and month.
 
@@ -17,10 +18,11 @@ OjaPulse turns **91,216 real World Food Programme (WFP) market records** (`2002-
 ## Data Coverage
 | Scope | Coverage | Period | Source |
 |---|---|---|---|
-| **Live Dec 2026 – Feb 2027 Forecasts** | **2 states** (Borno & Yobe · 14 active markets · 50 state-staple series) | Up to `2026-11-15` | [WFP Nigeria Food Prices (HDX)](https://data.humdata.org/dataset/wfp-food-prices-for-nigeria) |
+| **Live Dec 2026 – Feb 2027 ML Forecasts** | **2 states** (Borno & Yobe · 14 active markets · 50 state-staple series) | Up to `2026-11-15` | [WFP Nigeria Food Prices (HDX)](https://data.humdata.org/dataset/wfp-food-prices-for-nigeria) |
+| **National & 6-Zone Benchmark** | **All 36 states + FCT** (6 geopolitical zones · 42 staples + highest/lowest state) | `2024-11` – `2026-05` (18 snapshots) | NBS *Selected Food Price Watch* (via public Parquet mirror) |
 | **Historical Seasonality & Training** | **14 Nigerian states** (`69,734` retail NGN records) | `2002-01` – `2026-11` | WFP Nigeria Food Prices (HDX) |
 
-> **Note:** WFP's active 2026 field retail monitoring focuses on Borno and Yobe, while earlier years span 14 states. Rather than fabricating or stale-projecting 2026 figures for unmonitored states, live forecasts cover actively reported states only. Expanding to all **36 states + FCT** via Nigeria's NBS *Selected Food Price Watch* is planned next.
+> **Data freshness note:** WFP (updated Nov 2026) powers the live Dec 2026 ML forecasts exclusively, while the NBS 6-zone snapshot (latest mirror: May 2026) gives nationwide regional context without mixing stale data into the forecasting model.
 
 ---
 
@@ -53,7 +55,8 @@ OjaPulse turns **91,216 real World Food Programme (WFP) market records** (`2002-
 ojapulse/
 ├── app.py                              # Interactive Streamlit web app
 ├── src/
-│   ├── train_pipeline.py               # Leak-free training & forecasting pipeline
+│   ├── train_pipeline.py               # Leak-free WFP training & forecasting pipeline
+│   ├── fetch_nbs_zones.py              # Fetches & normalizes NBS 6-zone Parquet tables
 │   └── build_notebook.py               # Generates narrated ML notebook from metrics
 ├── notebooks/
 │   └── OjaPulse_ML_Pipeline.ipynb      # Step-by-step ML walkthrough
